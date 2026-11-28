@@ -1,5 +1,6 @@
-using UnityEngine;
 using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
 
 
 public class Timer_Script : MonoBehaviour
@@ -9,11 +10,11 @@ public class Timer_Script : MonoBehaviour
     public float elapsedTime;
 
     public float remainingTime;
-
+    [SerializeField] private string Map_Clear_Scene;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        remainingTime = 5+1;
+        remainingTime = 60*2+1;
     }
 
     // Update is called once per frame
@@ -36,11 +37,14 @@ public class Timer_Script : MonoBehaviour
 
                 // タイマーが0になったら赤にする
                 Timer_text.color = Color.red;
+
+                //セレクトシーンへ移動する
+                SceneManager.LoadScene(Map_Clear_Scene);
             }
         }
 
         int minutes = Mathf.FloorToInt(remainingTime / 60);
         int seconds = Mathf.FloorToInt(remainingTime % 60);
-        Timer_text.text = string.Format("{0:00}:{1:00}", minutes, seconds);
+        Timer_text.text = string.Format("{0}:{1:00}", minutes, seconds);
     }
 }
