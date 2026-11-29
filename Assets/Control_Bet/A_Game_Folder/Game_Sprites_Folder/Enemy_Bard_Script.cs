@@ -17,7 +17,7 @@ public class Enemy_Bard_Script : MonoBehaviour
     {
         //‰Šú‰»
         eMove = false;
-
+        
         //ƒvƒŒƒCƒ„[æ“¾
         Player = GameObject.FindGameObjectWithTag("Player").transform;
     }

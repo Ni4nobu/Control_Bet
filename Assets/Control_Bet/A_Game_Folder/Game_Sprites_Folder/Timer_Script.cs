@@ -39,6 +39,8 @@ public class Timer_Script : MonoBehaviour
                 Timer_text.color = Color.red;
 
                 //セレクトシーンへ移動する
+                Point_Script point_script_obj = FindAnyObjectByType<Point_Script>();
+                point_script_obj.Stage_Clear_Bet_Point();
                 SceneManager.LoadScene(Map_Clear_Scene);
             }
         }

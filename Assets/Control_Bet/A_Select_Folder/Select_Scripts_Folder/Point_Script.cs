@@ -48,4 +48,11 @@ public class Point_Script : MonoBehaviour
             Debug.Log("シーン移動");
         }
     }
+
+    //ステージクリア時にポイントを増やす
+    public void Stage_Clear_Bet_Point()
+    {
+        //ポイントに賭けたポイント分増やす
+        Point += Point_Bet;
+    }
 }

@@ -11,10 +11,16 @@ public class Set_Select_Script : MonoBehaviour
 
     public Point_Script Point_Script_obj;
 
+
+    //------------------ポイント---------------------------
     public float Betting_Point;//賭けているポイント
     public int Reword_Random_0;//報酬ポイントをランダムに決めたポイントMAP0用
     public int Reword_Random_1;//報酬ポイントをランダムに決めたポイントMAP1用
     public int Reword_Random_2;//報酬ポイントをランダムに決めたポイントMAP2用
+
+    public int Reword_Point_Set0 = 0;
+    public int Reword_Point_Set1 = 0;
+    public int Reword_Point_Set2 = 0;
 
     //--------------------目標-----------------------------
     //目的をランダムにする
@@ -256,6 +262,11 @@ public class Set_Select_Script : MonoBehaviour
         int Reword_Point_Display0 = Reword_Random_0 + (int)num0;
         int Reword_Point_Display1 = Reword_Random_1 + (int)num0;
         int Reword_Point_Display2 = Reword_Random_2 + (int)num0;
+
+        //表示中のポイントをセット
+        Reword_Point_Set0 = Reword_Point_Display0;
+        Reword_Point_Set1 = Reword_Point_Display1;
+        Reword_Point_Set2 = Reword_Point_Display2;
         MAP0_text.text = "ステージ："+ Map_View0 + "\r\n目標：" + Objective_View0 + "\r\n報酬：" + Reword_Point_Display0 + "P";
         MAP1_text.text = "ステージ："+ Map_View1 + "\r\n目標：" + Objective_View1 + "\r\n報酬：" + Reword_Point_Display1 + "P";
         MAP2_text.text = "ステージ："+ Map_View2 + "\r\n目標：" + Objective_View2 + "\r\n報酬：" + Reword_Point_Display2 + "P";
