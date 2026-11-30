@@ -55,6 +55,8 @@ public class Set_Select_Script : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        
+
         //カーソル設定
         Cursor.visible = true;//マウスを表示
         //Cursor.visible = false;//マウスを非表示
@@ -91,9 +93,8 @@ public class Set_Select_Script : MonoBehaviour
             //ゲーム終了
             Application.Quit();
         }
-
+        
         Betting_Point = (float)Point_Script_obj.Point_Bet;
-
         Game_Map_Coose();
         Game_Objective();
         Game_Map_Point();
@@ -102,11 +103,49 @@ public class Set_Select_Script : MonoBehaviour
     }
     public void On_Click_Start_Button_Game_0()
     {
-        
         if (Player_Script.Player_Hp > 0)
         {
             //ゲームシーンへ移動する
             Point_Script.Point_Bet_Set += Reword_Point_Set0 - Point_Script_obj.Point_Bet;
+            //目標
+            if (Random_Objective0 == 1)
+            {
+                //生存
+                Map_Check_Script.timer_Check = true;//タイマー起動
+
+                Map_Check_Script.Goal_Check = false;
+                Map_Check_Script.Distance_Move_Check = false;
+                Map_Check_Script.Coin_Check = false;
+            }
+            else if (Random_Objective0 == 2)
+            {
+                //脱出
+                Map_Check_Script.Goal_Check = true;//ゴール起動
+
+                Map_Check_Script.timer_Check = false;
+                Map_Check_Script.Distance_Move_Check = false;
+                Map_Check_Script.Coin_Check = false;
+            }
+            else if (Random_Objective0 == 3)
+            {
+                //移動
+                Map_Check_Script.Distance_Move_Check = true;//距離起動
+
+                Map_Check_Script.timer_Check = false;
+                Map_Check_Script.Goal_Check = false;
+                Map_Check_Script.Coin_Check = false;
+            }
+            else if (Random_Objective0 == 4)
+            {
+                //コイン
+                Map_Check_Script.Coin_Check = true;//コインを配置
+
+                Map_Check_Script.timer_Check = false;
+                Map_Check_Script.Goal_Check = false;
+                Map_Check_Script.Distance_Move_Check = false;
+
+                Debug.Log("コイン起動");
+            }
             SceneManager.LoadScene(Game_Scene);
             Cursor.visible = false;//マウスを非表示
             Debug.Log("シーン移動");
@@ -115,11 +154,50 @@ public class Set_Select_Script : MonoBehaviour
     }
     public void On_Click_Start_Button_Game_1()
     {
-
         if (Player_Script.Player_Hp > 0)
         {
             //ゲームシーンへ移動する
             Point_Script.Point_Bet_Set += Reword_Point_Set1 - Point_Script_obj.Point_Bet;
+
+            //目標
+            if (Random_Objective1 == 1)
+            {
+                //生存
+                Map_Check_Script.timer_Check = true;//タイマー起動
+
+                Map_Check_Script.Goal_Check = false;
+                Map_Check_Script.Distance_Move_Check = false;
+                Map_Check_Script.Coin_Check = false;
+            }
+            else if (Random_Objective1 == 2)
+            {
+                //脱出
+                Map_Check_Script.Goal_Check = true;//ゴール起動
+
+                Map_Check_Script.timer_Check = false;
+                Map_Check_Script.Distance_Move_Check = false;
+                Map_Check_Script.Coin_Check = false;
+            }
+            else if (Random_Objective1 == 3)
+            {
+                //移動
+                Map_Check_Script.Distance_Move_Check = true;//距離起動
+
+                Map_Check_Script.timer_Check = false;
+                Map_Check_Script.Goal_Check = false;
+                Map_Check_Script.Coin_Check = false;
+            }
+            else if (Random_Objective1 == 4)
+            {
+                //コイン
+                Map_Check_Script.Coin_Check = true;//コインを配置
+
+                Map_Check_Script.timer_Check = false;
+                Map_Check_Script.Goal_Check = false;
+                Map_Check_Script.Distance_Move_Check = false;
+
+                Debug.Log("コイン起動");
+            }
             SceneManager.LoadScene(Game_Scene);
             Cursor.visible = false;//マウスを非表示
             Debug.Log("シーン移動");
@@ -128,11 +206,49 @@ public class Set_Select_Script : MonoBehaviour
     }
     public void On_Click_Start_Button_Game_2()
     {
-
         if (Player_Script.Player_Hp > 0)
         {
             //ゲームシーンへ移動する
             Point_Script.Point_Bet_Set += Reword_Point_Set2 - Point_Script_obj.Point_Bet;
+            //目標
+            if (Random_Objective2 == 1)
+            {
+                //生存
+                Map_Check_Script.timer_Check = true;//タイマー起動
+
+                Map_Check_Script.Goal_Check = false;
+                Map_Check_Script.Distance_Move_Check = false;
+                Map_Check_Script.Coin_Check = false;
+            }
+            else if (Random_Objective2 == 2)
+            {
+                //脱出
+                Map_Check_Script.Goal_Check = true;//ゴール起動
+
+                Map_Check_Script.timer_Check = false;
+                Map_Check_Script.Distance_Move_Check = false;
+                Map_Check_Script.Coin_Check = false;
+            }
+            else if (Random_Objective2 == 3)
+            {
+                //移動
+                Map_Check_Script.Distance_Move_Check = true;//距離起動
+
+                Map_Check_Script.timer_Check = false;
+                Map_Check_Script.Goal_Check = false;
+                Map_Check_Script.Coin_Check = false;
+            }
+            else if (Random_Objective2 == 4)
+            {
+                //コイン
+                Map_Check_Script.Coin_Check = true;//コインを配置
+
+                Map_Check_Script.timer_Check = false;
+                Map_Check_Script.Goal_Check = false;
+                Map_Check_Script.Distance_Move_Check = false;
+
+                Debug.Log("コイン起動");
+            }
             SceneManager.LoadScene(Game_Scene);
             Cursor.visible = false;//マウスを非表示
             Debug.Log("シーン移動");
@@ -150,7 +266,7 @@ public class Set_Select_Script : MonoBehaviour
                 Map_View0 = "森";
                 break;
             case 2:
-                Map_View0 = "森(夜)";
+                Map_View0 = "山(夜)";
                 break;
             case 3:
                 Map_View0 = "村";
@@ -169,7 +285,7 @@ public class Set_Select_Script : MonoBehaviour
                 Map_View1 = "森";
                 break;
             case 2:
-                Map_View1 = "森(夜)";
+                Map_View1 = "山(夜)";
                 break;
             case 3:
                 Map_View1 = "村";
@@ -188,7 +304,7 @@ public class Set_Select_Script : MonoBehaviour
                 Map_View2 = "森";
                 break;
             case 2:
-                Map_View2 = "森(夜)";
+                Map_View2 = "山(夜)";
                 break;
             case 3:
                 Map_View2 = "村";

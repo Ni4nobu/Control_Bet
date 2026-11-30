@@ -76,6 +76,7 @@ public class Count_Down_Script : MonoBehaviour
                 
                 Count0_text.gameObject.SetActive(false);
                 Game_Start_on = true;
+                Debug.Log("カウントパネルoff");
             }
         }
         
@@ -84,7 +85,7 @@ public class Count_Down_Script : MonoBehaviour
         {
             //確認パネルを非表示
             Count_Panel.SetActive(false);
-            Debug.Log("カウントパネルoff");
+            
             //ゲーム時間を正常に
             Time.timeScale = 1;
 

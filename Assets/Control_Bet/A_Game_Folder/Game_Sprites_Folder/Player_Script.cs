@@ -204,6 +204,7 @@ public class Player_Script : MonoBehaviour
     }
     private void OnControllerColliderHit(ControllerColliderHit hit)
     {
+        //敵衝突
         if (hit.gameObject.CompareTag("Enemy_tag"))
         {
             Debug.Log("プレイヤー：敵と接触");
@@ -238,8 +239,13 @@ public class Player_Script : MonoBehaviour
                 SceneManager.LoadScene(Select_Scene);
                 Debug.Log("ゲームオーバーシーン移動");
             }
-            
-            
+        }
+
+        //コイン衝突
+        if (hit.gameObject.CompareTag("Coin_tag"))
+        {
+            Debug.Log("プレイヤー：コインと接触");
+            Coin_Script.instance.Coin_Get();
         }
     }
     private IEnumerator Unrivaled()

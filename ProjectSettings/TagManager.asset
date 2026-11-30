@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - Enemy_tag
+  - Coin_tag
   layers:
   - Default
   - TransparentFX
