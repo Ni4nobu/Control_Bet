@@ -368,6 +368,9 @@ MonoBehaviour:
   Reword_Random_0: 0
   Reword_Random_1: 0
   Reword_Random_2: 0
+  Reword_Point_Set0: 0
+  Reword_Point_Set1: 0
+  Reword_Point_Set2: 0
   Random_Objective0: 0
   Random_Objective1: 0
   Random_Objective2: 0
@@ -1082,7 +1085,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 103122164}
         m_TargetAssemblyTypeName: Set_Select_Script, Assembly-CSharp
-        m_MethodName: OnClickStartButton_Game
+        m_MethodName: On_Click_Start_Button_Game_1
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1351,7 +1354,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 103122164}
         m_TargetAssemblyTypeName: Set_Select_Script, Assembly-CSharp
-        m_MethodName: OnClickStartButton_Game
+        m_MethodName: On_Click_Start_Button_Game_2
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1985,7 +1988,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 103122164}
         m_TargetAssemblyTypeName: Set_Select_Script, Assembly-CSharp
-        m_MethodName: OnClickStartButton_Game
+        m_MethodName: On_Click_Start_Button_Game_0
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

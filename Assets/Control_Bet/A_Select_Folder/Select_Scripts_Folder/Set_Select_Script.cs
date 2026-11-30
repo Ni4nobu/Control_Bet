@@ -100,18 +100,44 @@ public class Set_Select_Script : MonoBehaviour
         Game_MAP_Custom();
         
     }
-    public void OnClickStartButton_Game()
+    public void On_Click_Start_Button_Game_0()
     {
         
         if (Player_Script.Player_Hp > 0)
         {
             //ゲームシーンへ移動する
-            
+            Point_Script.Point_Bet_Set += Reword_Point_Set0;
             SceneManager.LoadScene(Game_Scene);
             Cursor.visible = false;//マウスを非表示
             Debug.Log("シーン移動");
         }
        
+    }
+    public void On_Click_Start_Button_Game_1()
+    {
+
+        if (Player_Script.Player_Hp > 0)
+        {
+            //ゲームシーンへ移動する
+            Point_Script.Point_Bet_Set += Reword_Point_Set1;
+            SceneManager.LoadScene(Game_Scene);
+            Cursor.visible = false;//マウスを非表示
+            Debug.Log("シーン移動");
+        }
+
+    }
+    public void On_Click_Start_Button_Game_2()
+    {
+
+        if (Player_Script.Player_Hp > 0)
+        {
+            //ゲームシーンへ移動する
+            Point_Script.Point_Bet_Set += Reword_Point_Set2;
+            SceneManager.LoadScene(Game_Scene);
+            Cursor.visible = false;//マウスを非表示
+            Debug.Log("シーン移動");
+        }
+
     }
 
     //ステージのマップを選択

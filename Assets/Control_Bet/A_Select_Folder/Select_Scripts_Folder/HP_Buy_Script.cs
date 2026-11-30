@@ -26,10 +26,10 @@ public class HP_Buy_Script : MonoBehaviour
     }
     public void OnClick_HP_Buy()
     {
-        if(Point_Script_obj.Point >= 100)
+        if(Point_Script.Point >= 100)
         {
             Select_HP_num++;
-            Point_Script_obj.Point -= 100;
+            Point_Script.Point -= 100;
         }
         
     }

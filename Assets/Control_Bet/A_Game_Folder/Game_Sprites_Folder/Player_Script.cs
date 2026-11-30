@@ -9,6 +9,7 @@ using UnityEngine.SceneManagement;
 //プレイヤーを操作するプログラム
 public class Player_Script : MonoBehaviour
 {
+    
     //HPを購入するスクリプト
     public HP_Buy_Script HP_Buy_Script_Obj;
     //キャラクターコントローラー

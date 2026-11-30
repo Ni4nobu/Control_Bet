@@ -11,10 +11,14 @@ public class Timer_Script : MonoBehaviour
 
     public float remainingTime;
     [SerializeField] private string Map_Clear_Scene;
+
+    //public Point_Script point_script_obj = FindAnyObjectByType<Point_Script>();
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        remainingTime = 60*2+1;
+        //remainingTime = 60*2+1;
+        remainingTime = 10 + 1;
     }
 
     // Update is called once per frame
@@ -33,14 +37,15 @@ public class Timer_Script : MonoBehaviour
 
             if (remainingTime <= 0)
             {
+                Debug.Log("タイマー0");
                 remainingTime = 0;
 
                 // タイマーが0になったら赤にする
                 Timer_text.color = Color.red;
 
                 //セレクトシーンへ移動する
-                Point_Script point_script_obj = FindAnyObjectByType<Point_Script>();
-                point_script_obj.Stage_Clear_Bet_Point();
+                Point_Script.instance.Stage_Clear_Bet_Point();
+                //Debug.Log("ポイント付与シーン移動");
                 SceneManager.LoadScene(Map_Clear_Scene);
             }
         }
