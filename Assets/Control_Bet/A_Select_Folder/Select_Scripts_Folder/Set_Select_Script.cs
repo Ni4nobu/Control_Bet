@@ -106,7 +106,7 @@ public class Set_Select_Script : MonoBehaviour
         if (Player_Script.Player_Hp > 0)
         {
             //ゲームシーンへ移動する
-            Point_Script.Point_Bet_Set += Reword_Point_Set0;
+            Point_Script.Point_Bet_Set += Reword_Point_Set0 - Point_Script_obj.Point_Bet;
             SceneManager.LoadScene(Game_Scene);
             Cursor.visible = false;//マウスを非表示
             Debug.Log("シーン移動");
@@ -119,7 +119,7 @@ public class Set_Select_Script : MonoBehaviour
         if (Player_Script.Player_Hp > 0)
         {
             //ゲームシーンへ移動する
-            Point_Script.Point_Bet_Set += Reword_Point_Set1;
+            Point_Script.Point_Bet_Set += Reword_Point_Set1 - Point_Script_obj.Point_Bet;
             SceneManager.LoadScene(Game_Scene);
             Cursor.visible = false;//マウスを非表示
             Debug.Log("シーン移動");
@@ -132,7 +132,7 @@ public class Set_Select_Script : MonoBehaviour
         if (Player_Script.Player_Hp > 0)
         {
             //ゲームシーンへ移動する
-            Point_Script.Point_Bet_Set += Reword_Point_Set2;
+            Point_Script.Point_Bet_Set += Reword_Point_Set2 - Point_Script_obj.Point_Bet;
             SceneManager.LoadScene(Game_Scene);
             Cursor.visible = false;//マウスを非表示
             Debug.Log("シーン移動");
@@ -285,9 +285,9 @@ public class Set_Select_Script : MonoBehaviour
     public void Game_MAP_Custom()
     {
         //報酬ポイントを計算して出す
-        int Reword_Point_Display0 = Reword_Random_0 + (int)num0;
-        int Reword_Point_Display1 = Reword_Random_1 + (int)num0;
-        int Reword_Point_Display2 = Reword_Random_2 + (int)num0;
+        int Reword_Point_Display0 = Reword_Random_0 + (int)num0 + Point_Script_obj.Point_Bet;
+        int Reword_Point_Display1 = Reword_Random_1 + (int)num0 + Point_Script_obj.Point_Bet;
+        int Reword_Point_Display2 = Reword_Random_2 + (int)num0 + Point_Script_obj.Point_Bet;
 
         //表示中のポイントをセット
         Reword_Point_Set0 = Reword_Point_Display0;

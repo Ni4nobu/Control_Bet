@@ -63,7 +63,7 @@ public class Point_Script : MonoBehaviour
     }
     public void Start_Set_Point()
     {
-        //ポイントに賭けたポイント分増やす
+        //ポイントも初期化
         Point = 1000;
         Point_Bet_Set = 0;
         Debug.Log("ポイント初期化");
