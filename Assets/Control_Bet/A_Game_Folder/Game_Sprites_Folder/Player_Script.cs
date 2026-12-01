@@ -61,6 +61,8 @@ public class Player_Script : MonoBehaviour
     private Color _defaultColor;
     //--------------------
 
+    //---------ステージ関係---------
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -81,6 +83,7 @@ public class Player_Script : MonoBehaviour
         Player_Height = controller.bounds.extents.y;
 
         Player_Hp = HP_Buy_Script_Obj.Player_Script.Player_Hp;
+        
     }
 
     // Update is called once per frame
@@ -112,7 +115,7 @@ public class Player_Script : MonoBehaviour
                 move = transform.right * Move_Speed ;
             }
 
-            // プレイヤーに上方向へ力を加える
+            // プレイヤーに上方向へ力を加える左クリック
             if (Input.GetKey(KeyCode.Mouse0))
             {
                  //上昇させる
@@ -125,7 +128,17 @@ public class Player_Script : MonoBehaviour
                 velocity.y = -5.0f;  // 地面に押し付ける
 
             }
-            
+            //右クリック スピードアップ
+            if (Input.GetKey(KeyCode.Mouse1))
+            {
+                StartCoroutine(SE_Speed());// コルーチンの起動
+                
+            }
+            //中クリック メニューを開く
+            if (Input.GetKey(KeyCode.Mouse2))
+            {
+                StartCoroutine(SE_Menu());// コルーチンの起動
+            }
         }
         //ESCを押したとき
         if (Input.GetKey(KeyCode.Escape))
@@ -246,6 +259,7 @@ public class Player_Script : MonoBehaviour
         //コイン衝突
         if (hit.gameObject.CompareTag("Coin_tag"))
         {
+            
             Debug.Log("プレイヤー：コインと接触");
             Coin_Script.instance.Coin_Get();
         }
@@ -275,9 +289,30 @@ public class Player_Script : MonoBehaviour
         pMove = true;
         //controller.enabled = true;
     }
+
+    //コルーチン
     private IEnumerator SE_damage()
     {
         Audio_SE_Script.instance.Audio_Bottan_SE_6();
         yield return new WaitForSeconds(0.3f);
     }
+
+    //スピードアップ
+    private IEnumerator SE_Speed()
+    {
+        Audio_SE_Script.instance.Audio_Bottan_SE_7();
+        yield return new WaitForSeconds(0.3f);
+    }
+
+    //メニューを開く
+    private IEnumerator SE_Menu()
+    {
+        Audio_SE_Script.instance.Audio_Bottan_SE_8();
+        yield return new WaitForSeconds(0.3f);
+    }
+
+    //メニューを閉じる
+
+    
+
 }

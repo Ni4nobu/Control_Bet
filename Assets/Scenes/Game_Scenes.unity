@@ -110016,14 +110016,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: SE_Maneger
       objectReference: {fileID: 0}
-    - target: {fileID: 4495517462773795227, guid: d8258cf1f50449f45a36890dd92a3ff9, type: 3}
-      propertyPath: Sound_SE_4
-      value: 
-      objectReference: {fileID: 8300000, guid: c98bb093b6c48e142a42ff818364d987, type: 3}
-    - target: {fileID: 4495517462773795227, guid: d8258cf1f50449f45a36890dd92a3ff9, type: 3}
-      propertyPath: Sound_SE_5
-      value: 
-      objectReference: {fileID: 8300000, guid: 7eecbb304b414bd44a5fd0c57acc9ca9, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

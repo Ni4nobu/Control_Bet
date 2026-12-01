@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -26,13 +27,26 @@ public class Title_BackScript : MonoBehaviour
             Cursor.lockState = CursorLockMode.None;//好きなように動かせる
             //ゲーム終了
             Application.Quit();
+
         }
     }
 
     public void OnClick_Game_Title_Go_Button()
     {
+        //SEを鳴らす
+        StartCoroutine(Title_Go_SE());// コルーチンの起動
+        
+    }
+
+    // コルーチン
+    private IEnumerator Title_Go_SE()
+    {
+        Audio_SE_Script.instance.Audio_Bottan_SE_1();
+        yield return new WaitForSeconds(0.5f);
+        //シーンを移動
         //シーンを移動する
         SceneManager.LoadScene(Titlele_Scene_name);
-        Debug.Log("シーン移動");
+        Debug.Log("タイトルシーン移動");
     }
+
 }

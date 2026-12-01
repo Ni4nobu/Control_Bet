@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class Coin_Script : MonoBehaviour
@@ -51,6 +52,16 @@ public class Coin_Script : MonoBehaviour
     }
     public void Coin_Get()
     {
+        StartCoroutine(SE_Maner());// コルーチンの起動
+        
+    }
+    //コインをとる
+    private IEnumerator SE_Maner()
+    {
+        Audio_SE_Script.instance.Audio_Bottan_SE_10();
+        yield return new WaitForSeconds(0.3f);
         Coin_num += 1;
+        Destroy(this.gameObject);
+
     }
 }

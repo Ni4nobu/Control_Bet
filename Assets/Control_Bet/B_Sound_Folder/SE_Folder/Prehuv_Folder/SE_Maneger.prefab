@@ -49,6 +49,12 @@ MonoBehaviour:
   Sound_SE_1: {fileID: 8300000, guid: fc85991e8404e87478d34717dc9238f4, type: 3}
   Sound_SE_2: {fileID: 8300000, guid: ed8a1017a8a7e6c4d80bb4283a3b910b, type: 3}
   Sound_SE_3: {fileID: 8300000, guid: 5df7a705bcddff649891e1afe75b87f4, type: 3}
+  Sound_SE_4: {fileID: 8300000, guid: c98bb093b6c48e142a42ff818364d987, type: 3}
+  Sound_SE_5: {fileID: 8300000, guid: 7eecbb304b414bd44a5fd0c57acc9ca9, type: 3}
+  Sound_SE_6: {fileID: 8300000, guid: f91c463d11c202e42b780be76c68dcf3, type: 3}
+  Sound_SE_7: {fileID: 8300000, guid: 31a048934ed32fb408b9e61352ddcbbe, type: 3}
+  Sound_SE_8: {fileID: 8300000, guid: 67a703c83b4f2064eacd038b8d59a344, type: 3}
+  Sound_SE_9: {fileID: 8300000, guid: 682ee45ce96223a4989927df0151c92f, type: 3}
   audioSource: {fileID: 1457512270061023580}
 --- !u!82 &1457512270061023580
 AudioSource:

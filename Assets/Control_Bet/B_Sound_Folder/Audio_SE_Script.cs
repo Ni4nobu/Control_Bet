@@ -13,6 +13,10 @@ public class Audio_SE_Script : MonoBehaviour
     public AudioClip Sound_SE_3;// 3 2 1の音
     public AudioClip Sound_SE_4;// Goの音
     public AudioClip Sound_SE_5;// プレイヤーのダメージ音
+    public AudioClip Sound_SE_6;// プレイヤーのスピードアップ音
+    public AudioClip Sound_SE_7;// プレイヤーのメニュー開く
+    public AudioClip Sound_SE_8;// プレイヤーのメニュー閉じる
+    public AudioClip Sound_SE_9;// コイン入手の音
 
     //Audio
     [SerializeField, Header("AudioSource")]
@@ -78,5 +82,25 @@ public class Audio_SE_Script : MonoBehaviour
     {
         audioSource.PlayOneShot(Sound_SE_5);
         Debug.Log("SE:Audio_Bottan_SE_1" + Sound_SE_5 + "を鳴らした");
+    }
+    public void Audio_Bottan_SE_7()
+    {
+        audioSource.PlayOneShot(Sound_SE_6);
+        Debug.Log("SE:Audio_Bottan_SE_1" + Sound_SE_6 + "を鳴らした");
+    }
+    public void Audio_Bottan_SE_8()
+    {
+        audioSource.PlayOneShot(Sound_SE_7);
+        Debug.Log("SE:Audio_Bottan_SE_1" + Sound_SE_7 + "を鳴らした");
+    }
+    public void Audio_Bottan_SE_9()
+    {
+        audioSource.PlayOneShot(Sound_SE_8);
+        Debug.Log("SE:Audio_Bottan_SE_1" + Sound_SE_8 + "を鳴らした");
+    }
+    public void Audio_Bottan_SE_10()
+    {
+        audioSource.PlayOneShot(Sound_SE_9);
+        Debug.Log("SE:Audio_Bottan_SE_1" + Sound_SE_9 + "を鳴らした");
     }
 }
