@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
+using System.Collections;
 public class Set_Select_Script : MonoBehaviour
 {
     public Player_Script Player_Script;
@@ -103,157 +104,18 @@ public class Set_Select_Script : MonoBehaviour
     }
     public void On_Click_Start_Button_Game_0()
     {
-        if (Player_Script.Player_Hp > 0)
-        {
-            //ゲームシーンへ移動する
-            Point_Script.Point_Bet_Set += Reword_Point_Set0 - Point_Script_obj.Point_Bet;
-            //目標
-            if (Random_Objective0 == 1)
-            {
-                //生存
-                Map_Check_Script.timer_Check = true;//タイマー起動
-
-                Map_Check_Script.Goal_Check = false;
-                Map_Check_Script.Distance_Move_Check = false;
-                Map_Check_Script.Coin_Check = false;
-            }
-            else if (Random_Objective0 == 2)
-            {
-                //脱出
-                Map_Check_Script.Goal_Check = true;//ゴール起動
-
-                Map_Check_Script.timer_Check = false;
-                Map_Check_Script.Distance_Move_Check = false;
-                Map_Check_Script.Coin_Check = false;
-            }
-            else if (Random_Objective0 == 3)
-            {
-                //移動
-                Map_Check_Script.Distance_Move_Check = true;//距離起動
-
-                Map_Check_Script.timer_Check = false;
-                Map_Check_Script.Goal_Check = false;
-                Map_Check_Script.Coin_Check = false;
-            }
-            else if (Random_Objective0 == 4)
-            {
-                //コイン
-                Map_Check_Script.Coin_Check = true;//コインを配置
-
-                Map_Check_Script.timer_Check = false;
-                Map_Check_Script.Goal_Check = false;
-                Map_Check_Script.Distance_Move_Check = false;
-
-                Debug.Log("コイン起動");
-            }
-            SceneManager.LoadScene(Game_Scene);
-            Cursor.visible = false;//マウスを非表示
-            Debug.Log("シーン移動");
-        }
-       
+        //SEを鳴らして移動
+        StartCoroutine(SE_On_Click_Start_Button_Game_0());// コルーチンの起動
     }
     public void On_Click_Start_Button_Game_1()
     {
-        if (Player_Script.Player_Hp > 0)
-        {
-            //ゲームシーンへ移動する
-            Point_Script.Point_Bet_Set += Reword_Point_Set1 - Point_Script_obj.Point_Bet;
-
-            //目標
-            if (Random_Objective1 == 1)
-            {
-                //生存
-                Map_Check_Script.timer_Check = true;//タイマー起動
-
-                Map_Check_Script.Goal_Check = false;
-                Map_Check_Script.Distance_Move_Check = false;
-                Map_Check_Script.Coin_Check = false;
-            }
-            else if (Random_Objective1 == 2)
-            {
-                //脱出
-                Map_Check_Script.Goal_Check = true;//ゴール起動
-
-                Map_Check_Script.timer_Check = false;
-                Map_Check_Script.Distance_Move_Check = false;
-                Map_Check_Script.Coin_Check = false;
-            }
-            else if (Random_Objective1 == 3)
-            {
-                //移動
-                Map_Check_Script.Distance_Move_Check = true;//距離起動
-
-                Map_Check_Script.timer_Check = false;
-                Map_Check_Script.Goal_Check = false;
-                Map_Check_Script.Coin_Check = false;
-            }
-            else if (Random_Objective1 == 4)
-            {
-                //コイン
-                Map_Check_Script.Coin_Check = true;//コインを配置
-
-                Map_Check_Script.timer_Check = false;
-                Map_Check_Script.Goal_Check = false;
-                Map_Check_Script.Distance_Move_Check = false;
-
-                Debug.Log("コイン起動");
-            }
-            SceneManager.LoadScene(Game_Scene);
-            Cursor.visible = false;//マウスを非表示
-            Debug.Log("シーン移動");
-        }
-
+        //SEを鳴らして移動
+        StartCoroutine(SE_On_Click_Start_Button_Game_1());// コルーチンの起動
     }
     public void On_Click_Start_Button_Game_2()
     {
-        if (Player_Script.Player_Hp > 0)
-        {
-            //ゲームシーンへ移動する
-            Point_Script.Point_Bet_Set += Reword_Point_Set2 - Point_Script_obj.Point_Bet;
-            //目標
-            if (Random_Objective2 == 1)
-            {
-                //生存
-                Map_Check_Script.timer_Check = true;//タイマー起動
-
-                Map_Check_Script.Goal_Check = false;
-                Map_Check_Script.Distance_Move_Check = false;
-                Map_Check_Script.Coin_Check = false;
-            }
-            else if (Random_Objective2 == 2)
-            {
-                //脱出
-                Map_Check_Script.Goal_Check = true;//ゴール起動
-
-                Map_Check_Script.timer_Check = false;
-                Map_Check_Script.Distance_Move_Check = false;
-                Map_Check_Script.Coin_Check = false;
-            }
-            else if (Random_Objective2 == 3)
-            {
-                //移動
-                Map_Check_Script.Distance_Move_Check = true;//距離起動
-
-                Map_Check_Script.timer_Check = false;
-                Map_Check_Script.Goal_Check = false;
-                Map_Check_Script.Coin_Check = false;
-            }
-            else if (Random_Objective2 == 4)
-            {
-                //コイン
-                Map_Check_Script.Coin_Check = true;//コインを配置
-
-                Map_Check_Script.timer_Check = false;
-                Map_Check_Script.Goal_Check = false;
-                Map_Check_Script.Distance_Move_Check = false;
-
-                Debug.Log("コイン起動");
-            }
-            SceneManager.LoadScene(Game_Scene);
-            Cursor.visible = false;//マウスを非表示
-            Debug.Log("シーン移動");
-        }
-
+        //SEを鳴らして移動
+        StartCoroutine(SE_On_Click_Start_Button_Game_2());// コルーチンの起動
     }
 
     //ステージのマップを選択
@@ -413,5 +275,171 @@ public class Set_Select_Script : MonoBehaviour
         MAP1_text.text = "ステージ："+ Map_View1 + "\r\n目標：" + Objective_View1 + "\r\n報酬：" + Reword_Point_Display1 + "P";
         MAP2_text.text = "ステージ："+ Map_View2 + "\r\n目標：" + Objective_View2 + "\r\n報酬：" + Reword_Point_Display2 + "P";
     }
-    
+
+
+    //-------------------------------コルーチン-------------------------------------
+    private IEnumerator SE_On_Click_Start_Button_Game_0()
+    {
+        Audio_SE_Script.instance.Audio_Bottan_SE_1();
+        yield return new WaitForSeconds(0.5f);
+
+        if (Player_Script.Player_Hp > 0)
+        {
+            //ゲームシーンへ移動する
+            Point_Script.Point_Bet_Set += Reword_Point_Set0 - Point_Script_obj.Point_Bet;
+            //目標
+            if (Random_Objective0 == 1)
+            {
+                //生存
+                Map_Check_Script.timer_Check = true;//タイマー起動
+
+                Map_Check_Script.Goal_Check = false;
+                Map_Check_Script.Distance_Move_Check = false;
+                Map_Check_Script.Coin_Check = false;
+            }
+            else if (Random_Objective0 == 2)
+            {
+                //脱出
+                Map_Check_Script.Goal_Check = true;//ゴール起動
+
+                Map_Check_Script.timer_Check = false;
+                Map_Check_Script.Distance_Move_Check = false;
+                Map_Check_Script.Coin_Check = false;
+            }
+            else if (Random_Objective0 == 3)
+            {
+                //移動
+                Map_Check_Script.Distance_Move_Check = true;//距離起動
+
+                Map_Check_Script.timer_Check = false;
+                Map_Check_Script.Goal_Check = false;
+                Map_Check_Script.Coin_Check = false;
+            }
+            else if (Random_Objective0 == 4)
+            {
+                //コイン
+                Map_Check_Script.Coin_Check = true;//コインを配置
+
+                Map_Check_Script.timer_Check = false;
+                Map_Check_Script.Goal_Check = false;
+                Map_Check_Script.Distance_Move_Check = false;
+
+                Debug.Log("コイン起動");
+            }
+            SceneManager.LoadScene(Game_Scene);
+            Cursor.visible = false;//マウスを非表示
+            Debug.Log("シーン移動");
+        }
+    }
+
+    private IEnumerator SE_On_Click_Start_Button_Game_1()
+    {
+        Audio_SE_Script.instance.Audio_Bottan_SE_1();
+        yield return new WaitForSeconds(0.5f);
+
+        if (Player_Script.Player_Hp > 0)
+        {
+            //ゲームシーンへ移動する
+            Point_Script.Point_Bet_Set += Reword_Point_Set1 - Point_Script_obj.Point_Bet;
+
+            //目標
+            if (Random_Objective1 == 1)
+            {
+                //生存
+                Map_Check_Script.timer_Check = true;//タイマー起動
+
+                Map_Check_Script.Goal_Check = false;
+                Map_Check_Script.Distance_Move_Check = false;
+                Map_Check_Script.Coin_Check = false;
+            }
+            else if (Random_Objective1 == 2)
+            {
+                //脱出
+                Map_Check_Script.Goal_Check = true;//ゴール起動
+
+                Map_Check_Script.timer_Check = false;
+                Map_Check_Script.Distance_Move_Check = false;
+                Map_Check_Script.Coin_Check = false;
+            }
+            else if (Random_Objective1 == 3)
+            {
+                //移動
+                Map_Check_Script.Distance_Move_Check = true;//距離起動
+
+                Map_Check_Script.timer_Check = false;
+                Map_Check_Script.Goal_Check = false;
+                Map_Check_Script.Coin_Check = false;
+            }
+            else if (Random_Objective1 == 4)
+            {
+                //コイン
+                Map_Check_Script.Coin_Check = true;//コインを配置
+
+                Map_Check_Script.timer_Check = false;
+                Map_Check_Script.Goal_Check = false;
+                Map_Check_Script.Distance_Move_Check = false;
+
+                Debug.Log("コイン起動");
+            }
+            SceneManager.LoadScene(Game_Scene);
+            Cursor.visible = false;//マウスを非表示
+            Debug.Log("シーン移動");
+        }
+    }
+
+    private IEnumerator SE_On_Click_Start_Button_Game_2()
+    {
+        Audio_SE_Script.instance.Audio_Bottan_SE_1();
+        yield return new WaitForSeconds(0.5f);
+
+        if (Player_Script.Player_Hp > 0)
+        {
+            //ゲームシーンへ移動する
+            Point_Script.Point_Bet_Set += Reword_Point_Set2 - Point_Script_obj.Point_Bet;
+            //目標
+            if (Random_Objective2 == 1)
+            {
+                //生存
+                Map_Check_Script.timer_Check = true;//タイマー起動
+
+                Map_Check_Script.Goal_Check = false;
+                Map_Check_Script.Distance_Move_Check = false;
+                Map_Check_Script.Coin_Check = false;
+            }
+            else if (Random_Objective2 == 2)
+            {
+                //脱出
+                Map_Check_Script.Goal_Check = true;//ゴール起動
+
+                Map_Check_Script.timer_Check = false;
+                Map_Check_Script.Distance_Move_Check = false;
+                Map_Check_Script.Coin_Check = false;
+            }
+            else if (Random_Objective2 == 3)
+            {
+                //移動
+                Map_Check_Script.Distance_Move_Check = true;//距離起動
+
+                Map_Check_Script.timer_Check = false;
+                Map_Check_Script.Goal_Check = false;
+                Map_Check_Script.Coin_Check = false;
+            }
+            else if (Random_Objective2 == 4)
+            {
+                //コイン
+                Map_Check_Script.Coin_Check = true;//コインを配置
+
+                Map_Check_Script.timer_Check = false;
+                Map_Check_Script.Goal_Check = false;
+                Map_Check_Script.Distance_Move_Check = false;
+
+                Debug.Log("コイン起動");
+            }
+            SceneManager.LoadScene(Game_Scene);
+            Cursor.visible = false;//マウスを非表示
+            Debug.Log("シーン移動");
+        }
+    }
+
+
 }

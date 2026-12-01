@@ -217,6 +217,8 @@ public class Player_Script : MonoBehaviour
             //体力があれば
             else if (Player_Hp > 0 && Unrivaled_State == false)
             {
+                StartCoroutine(SE_damage());// コルーチンの起動
+                
                 Debug.Log("体力減った");
                 //HPを減らす
                 Player_Hp--;
@@ -273,5 +275,9 @@ public class Player_Script : MonoBehaviour
         pMove = true;
         //controller.enabled = true;
     }
-   
+    private IEnumerator SE_damage()
+    {
+        Audio_SE_Script.instance.Audio_Bottan_SE_6();
+        yield return new WaitForSeconds(0.3f);
+    }
 }
