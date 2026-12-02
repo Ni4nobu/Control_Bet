@@ -12,26 +12,31 @@ public class Coin_Script : MonoBehaviour
 
     public int Coin_Required = 0;//コインを何枚とるか
 
+    public bool Coin_One_Get = false;//コインの連続入手を止める
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        //初期化
         gameObject.SetActive(true);
 
         Coin_Starting = false;
-
+        Coin_One_Get = false;
         Coin_num = 0;
-        Coin_Required = 1;
+        Coin_Required = 5;
     }
 
     // Update is called once per frame
     void Update()
     {
+        
         if (Map_Check_Script.Coin_Check == true)
         {
-            Debug.Log("コインスタート");
+            
             Coin_Starting = true;
+            gameObject.SetActive(true);
         }
-        if (Map_Check_Script.Coin_Check == false)
+        else if (Map_Check_Script.Coin_Check == false)
         {
             //オブジェクトを非アクティブ
             gameObject.SetActive(false);
@@ -39,10 +44,11 @@ public class Coin_Script : MonoBehaviour
         if (Coin_Starting == true)
         {
             
+            //コインが目標数を超えたら　マップクリア
             if(Coin_num >= Coin_Required)
             {
-                Map_Check_Script.Cliar_Check = true;
                 Coin_Starting = false;
+                Map_Check_Script.Cliar_Check = true;
             }
         }
     }
@@ -50,18 +56,76 @@ public class Coin_Script : MonoBehaviour
     {
         instance = this;
     }
+
+    //プレイヤーが触れたら起動
     public void Coin_Get()
     {
-        StartCoroutine(SE_Maner());// コルーチンの起動
-        
+        if (Coin_One_Get == false)
+        {
+            Debug.Log("取得");
+            Coin_One_Get = true;
+            StartCoroutine(SE_Maner());// コルーチンの起動
+        }
+        else
+        {
+            Debug.Log("取得済み");
+        }
+
+    }
+
+    //100コイン
+    public void Coin_Get_Hundred()
+    {
+        if (Coin_One_Get == false)
+        {
+            Debug.Log("取得");
+            Coin_One_Get = true;
+            StartCoroutine(SE_Maner_Hundred());// コルーチンの起動
+        }
+        else
+        {
+            Debug.Log("取得済み");
+        }
+
     }
     //コインをとる
     private IEnumerator SE_Maner()
     {
+        Debug.Log("コインゲット");
         Audio_SE_Script.instance.Audio_Bottan_SE_10();
-        yield return new WaitForSeconds(0.3f);
+        
         Coin_num += 1;
-        Destroy(this.gameObject);
-
+        
+        Debug.Log("コイン:" + Coin_num);
+        
+        //Coin_One_Get = false;
+        //コインが目標数を超えたら　マップクリア
+        if (Coin_num >= Coin_Required)
+        {
+            yield return new WaitForSeconds(0.3f);
+            Map_Check_Script.Cliar_Check = true;
+            Coin_Starting = false;
+        }
+        Coin_One_Get = false;
+        //yield return new WaitForSeconds(0.0f);
+    }
+    //100コイン
+    private IEnumerator SE_Maner_Hundred()
+    {
+        Debug.Log("コインゲット");
+        Audio_SE_Script.instance.Audio_Bottan_SE_10();
+        yield return new WaitForSeconds(0.5f);
+        Coin_num += 100;
+        Debug.Log("コイン:" + Coin_num);
+        
+        //yield return null;
+        //コインが目標数を超えたら　マップクリア
+        if (Coin_num >= Coin_Required)
+        {
+            Coin_Starting = false;
+            Map_Check_Script.Cliar_Check = true;
+        }
+        Coin_One_Get = false;
+        //yield return new WaitForSeconds(0.0f);
     }
 }

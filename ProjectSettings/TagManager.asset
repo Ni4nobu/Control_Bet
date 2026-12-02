@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Enemy_tag
   - Coin_tag
+  - Coin_hundred_tag
   layers:
   - Default
   - TransparentFX

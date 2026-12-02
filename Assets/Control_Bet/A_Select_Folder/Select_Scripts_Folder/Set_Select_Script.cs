@@ -75,9 +75,10 @@ public class Set_Select_Script : MonoBehaviour
 
         //目標をランダムに決める
         Random_Objective0 = (int)Random.Range(1.0f, 5.0f);
-        Random_Objective1 = (int)Random.Range(1.0f, 5.0f);
-        Random_Objective2 = (int)Random.Range(1.0f, 5.0f);
+        //Random_Objective1 = (int)Random.Range(1.0f, 5.0f);
+        Random_Objective2 = 4;
 
+        Random_Objective1 = (int)Random.Range(1.0f, 5.0f);
         //マップをランダムに抽選する
         Random_Map_0 = (int)Random.Range(1.0f, 5.0f);
         Random_Map_1 = (int)Random.Range(1.0f, 5.0f);

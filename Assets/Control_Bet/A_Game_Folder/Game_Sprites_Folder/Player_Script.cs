@@ -111,6 +111,7 @@ public class Player_Script : MonoBehaviour
             //前進する速度の上限を超えないようにする
             if (Move_Speed < Max_Speed)
             {
+                Move_Speed = 10.0f;
                 //常にプレイヤーを右方向へ力を加える
                 move = transform.right * Move_Speed ;
             }
@@ -132,7 +133,13 @@ public class Player_Script : MonoBehaviour
             if (Input.GetKey(KeyCode.Mouse1))
             {
                 StartCoroutine(SE_Speed());// コルーチンの起動
-                
+                velocity.y = 0.0f;
+                Move_Speed = 10.0f;
+            }
+            else
+            {
+                //通常
+                Move_Speed = 10.0f;
             }
             //中クリック メニューを開く
             if (Input.GetKey(KeyCode.Mouse2))
@@ -256,13 +263,33 @@ public class Player_Script : MonoBehaviour
             }
         }
 
-        //コイン衝突
-        if (hit.gameObject.CompareTag("Coin_tag"))
+        
+    }
+    private void OnTriggerEnter(Collider other)
+    {
+
+        //---------------------コイン衝突-------------------
+
+        //1コイン
+        if (other.gameObject.CompareTag("Coin_tag"))
         {
-            
-            Debug.Log("プレイヤー：コインと接触");
+
+            Debug.Log("プレイヤー：コイン1と接触");
             Coin_Script.instance.Coin_Get();
+            Destroy(other.gameObject);
+            
         }
+        //100コイン
+        if (other.gameObject.CompareTag("Coin_hundred_tag"))
+        {
+
+            Debug.Log("プレイヤー：コイン100と接触");
+            Coin_Script.instance.Coin_Get_Hundred();
+            //Destroy(other.gameObject);
+            
+        }
+
+        //
     }
     private IEnumerator Unrivaled()
     {

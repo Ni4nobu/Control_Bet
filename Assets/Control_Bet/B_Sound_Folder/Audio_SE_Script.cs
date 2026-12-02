@@ -50,57 +50,57 @@ public class Audio_SE_Script : MonoBehaviour
     {
         
         audioSource.PlayOneShot(Sound_SE_0);
-        Debug.Log("SE:Audio_Bottan_SE_1"+ Sound_SE_0 +"‚ð–Â‚ç‚µ‚½");
+      //  Debug.Log("SE:Audio_Bottan_SE_1"+ Sound_SE_0 +"‚ð–Â‚ç‚µ‚½");
     }
 
     //‚¢‚¢‚¦‚Ì‰¹
     public void Audio_Bottan_SE_2()
     {
         audioSource.PlayOneShot(Sound_SE_1);
-        Debug.Log("SE:Audio_Bottan_SE_1" + Sound_SE_1 + "‚ð–Â‚ç‚µ‚½");
+      //  Debug.Log("SE:Audio_Bottan_SE_1" + Sound_SE_1 + "‚ð–Â‚ç‚µ‚½");
     }
 
     //‰ñ•œ‚Ì‰¹
     public void Audio_Bottan_SE_3()
     {
         audioSource.PlayOneShot(Sound_SE_2);
-        Debug.Log("SE:Audio_Bottan_SE_1" + Sound_SE_2 + "‚ð–Â‚ç‚µ‚½");
+      //  Debug.Log("SE:Audio_Bottan_SE_1" + Sound_SE_2 + "‚ð–Â‚ç‚µ‚½");
     }
     // 3 2 1‚Ì‰¹
     public void Audio_Bottan_SE_4()
     {
         audioSource.PlayOneShot(Sound_SE_3);
-        Debug.Log("SE:Audio_Bottan_SE_1" + Sound_SE_3 + "‚ð–Â‚ç‚µ‚½");
+      //  Debug.Log("SE:Audio_Bottan_SE_1" + Sound_SE_3 + "‚ð–Â‚ç‚µ‚½");
     }
     // Go‚Ì‰¹
     public void Audio_Bottan_SE_5()
     {
         audioSource.PlayOneShot(Sound_SE_4);
-        Debug.Log("SE:Audio_Bottan_SE_1" + Sound_SE_4 + "‚ð–Â‚ç‚µ‚½");
+       // Debug.Log("SE:Audio_Bottan_SE_1" + Sound_SE_4 + "‚ð–Â‚ç‚µ‚½");
     }
     public void Audio_Bottan_SE_6()
     {
         audioSource.PlayOneShot(Sound_SE_5);
-        Debug.Log("SE:Audio_Bottan_SE_1" + Sound_SE_5 + "‚ð–Â‚ç‚µ‚½");
+       // Debug.Log("SE:Audio_Bottan_SE_1" + Sound_SE_5 + "‚ð–Â‚ç‚µ‚½");
     }
     public void Audio_Bottan_SE_7()
     {
         audioSource.PlayOneShot(Sound_SE_6);
-        Debug.Log("SE:Audio_Bottan_SE_1" + Sound_SE_6 + "‚ð–Â‚ç‚µ‚½");
+       // Debug.Log("SE:Audio_Bottan_SE_1" + Sound_SE_6 + "‚ð–Â‚ç‚µ‚½");
     }
     public void Audio_Bottan_SE_8()
     {
         audioSource.PlayOneShot(Sound_SE_7);
-        Debug.Log("SE:Audio_Bottan_SE_1" + Sound_SE_7 + "‚ð–Â‚ç‚µ‚½");
+       // Debug.Log("SE:Audio_Bottan_SE_1" + Sound_SE_7 + "‚ð–Â‚ç‚µ‚½");
     }
     public void Audio_Bottan_SE_9()
     {
         audioSource.PlayOneShot(Sound_SE_8);
-        Debug.Log("SE:Audio_Bottan_SE_1" + Sound_SE_8 + "‚ð–Â‚ç‚µ‚½");
+       // Debug.Log("SE:Audio_Bottan_SE_1" + Sound_SE_8 + "‚ð–Â‚ç‚µ‚½");
     }
     public void Audio_Bottan_SE_10()
     {
         audioSource.PlayOneShot(Sound_SE_9);
-        Debug.Log("SE:Audio_Bottan_SE_1" + Sound_SE_9 + "‚ð–Â‚ç‚µ‚½");
+       // Debug.Log("SE:Audio_Bottan_SE_1" + Sound_SE_9 + "‚ð–Â‚ç‚µ‚½");
     }
 }
