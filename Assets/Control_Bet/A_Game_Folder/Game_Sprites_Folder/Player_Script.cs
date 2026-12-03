@@ -267,7 +267,7 @@ public class Player_Script : MonoBehaviour
     }
     private void OnTriggerEnter(Collider other)
     {
-
+        Coin_Script coin_Script_obj = other.GetComponentInChildren<Coin_Script>();
         //---------------------コイン衝突-------------------
 
         //1コイン
@@ -275,16 +275,17 @@ public class Player_Script : MonoBehaviour
         {
 
             Debug.Log("プレイヤー：コイン1と接触");
-            Coin_Script.instance.Coin_Get();
-            Destroy(other.gameObject);
-            
+            //Coin_Script.instance.Coin_Get();
+            coin_Script_obj.Coin_Get();
+            //Destroy(other.gameObject);
+
         }
         //100コイン
         if (other.gameObject.CompareTag("Coin_hundred_tag"))
         {
 
             Debug.Log("プレイヤー：コイン100と接触");
-            Coin_Script.instance.Coin_Get_Hundred();
+            //Coin_Script.instance.Coin_Get_Hundred();
             //Destroy(other.gameObject);
             
         }

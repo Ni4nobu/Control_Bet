@@ -4,13 +4,13 @@ using UnityEngine;
 public class Coin_Script : MonoBehaviour
 {
 
-    public static Coin_Script instance;//インスタンス
+    //public static Coin_Script instance;//インスタンス
 
     public bool Coin_Starting = false;//コインを使用する状況か判断
 
-    public int Coin_num = 0;//コインの取得枚数
+    public static int Coin_num = 0;//コインの取得枚数
 
-    public int Coin_Required = 0;//コインを何枚とるか
+    public static int Coin_Required = 2;//コインを何枚とるか
 
     public bool Coin_One_Get = false;//コインの連続入手を止める
 
@@ -22,8 +22,9 @@ public class Coin_Script : MonoBehaviour
 
         Coin_Starting = false;
         Coin_One_Get = false;
-        Coin_num = 0;
-        Coin_Required = 5;
+        //Coin_num = 0;
+        ////必要コイン数初期化
+        //Coin_Required = 2;
     }
 
     // Update is called once per frame
@@ -54,7 +55,7 @@ public class Coin_Script : MonoBehaviour
     }
     void Awake()
     {
-        instance = this;
+        //instance = this;
     }
 
     //プレイヤーが触れたら起動
@@ -93,7 +94,7 @@ public class Coin_Script : MonoBehaviour
     {
         Debug.Log("コインゲット");
         Audio_SE_Script.instance.Audio_Bottan_SE_10();
-        
+        yield return new WaitForSeconds(0.2f);
         Coin_num += 1;
         
         Debug.Log("コイン:" + Coin_num);
@@ -102,11 +103,12 @@ public class Coin_Script : MonoBehaviour
         //コインが目標数を超えたら　マップクリア
         if (Coin_num >= Coin_Required)
         {
-            yield return new WaitForSeconds(0.3f);
-            Map_Check_Script.Cliar_Check = true;
             Coin_Starting = false;
+            Map_Check_Script.Cliar_Check = true;
         }
         Coin_One_Get = false;
+        Destroy(gameObject);
+        //Destroy(this.gameObject);
         //yield return new WaitForSeconds(0.0f);
     }
     //100コイン
@@ -114,8 +116,9 @@ public class Coin_Script : MonoBehaviour
     {
         Debug.Log("コインゲット");
         Audio_SE_Script.instance.Audio_Bottan_SE_10();
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(0.2f);
         Coin_num += 100;
+        
         Debug.Log("コイン:" + Coin_num);
         
         //yield return null;
@@ -126,6 +129,7 @@ public class Coin_Script : MonoBehaviour
             Map_Check_Script.Cliar_Check = true;
         }
         Coin_One_Get = false;
+        Destroy(gameObject);
         //yield return new WaitForSeconds(0.0f);
     }
 }

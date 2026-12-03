@@ -56,7 +56,7 @@ public class Set_Select_Script : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        Coin_Script.Coin_num = 0;
 
         //カーソル設定
         Cursor.visible = true;//マウスを表示

@@ -4,6 +4,7 @@ using UnityEngine;
 //BGMのmaneger
 public class Audio_Script : MonoBehaviour
 {
+    public static Audio_Script instance;//インスタンス
     //BGM
     [SerializeField, Header("BGM")]
     public AudioClip Sound_BGM_0;//タイトル音楽
@@ -11,10 +12,11 @@ public class Audio_Script : MonoBehaviour
     public AudioClip Sound_BGM_2;//クリア音楽
     public AudioClip Sound_BGM_3;//ゲームオーバー音楽
 
-    public AudioClip Sound_BGM_4;//タイトル音楽
-    public AudioClip Sound_BGM_5;//タイトル音楽
-    public AudioClip Sound_BGM_6;//タイトル音楽
-    public AudioClip Sound_BGM_7;//タイトル音楽
+    //MAP内
+    //public AudioClip Sound_BGM_4;//音楽
+    //public AudioClip Sound_BGM_5;//音楽
+    //public AudioClip Sound_BGM_6;//音楽
+    //public AudioClip Sound_BGM_7;//音楽
 
     //Audio
     [SerializeField, Header("AudioSource")]
@@ -37,4 +39,37 @@ public class Audio_Script : MonoBehaviour
             audioSource.PlayOneShot(Sound_BGM_0);
         }
     }
+    //インスタンス
+    void Awake()
+    {
+        instance = this;
+    }
+
+    //シーンBGM
+    public void Audio_Bottan_BGM_0()
+    {
+
+        audioSource.PlayOneShot(Sound_BGM_0);
+        Debug.Log("SE:Audio_BGM_0"+ Sound_BGM_0 +"を鳴らした");
+    }
+    public void Audio_Bottan_BGM_1()
+    {
+
+        audioSource.PlayOneShot(Sound_BGM_1);
+        Debug.Log("SE:Audio_BGM_0" + Sound_BGM_1 + "を鳴らした");
+    }
+    public void Audio_Bottan_BGM_2()
+    {
+
+        audioSource.PlayOneShot(Sound_BGM_2);
+        Debug.Log("SE:Audio_BGM_0" + Sound_BGM_2 + "を鳴らした");
+    }
+    public void Audio_Bottan_BGM_3()
+    {
+
+        audioSource.PlayOneShot(Sound_BGM_3);
+        Debug.Log("SE:Audio_BGM_0" + Sound_BGM_3 + "を鳴らした");
+    }
+
+    //-------------------------MAP_BGM--------------------------------
 }
