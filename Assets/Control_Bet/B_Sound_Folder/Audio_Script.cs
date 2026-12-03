@@ -6,10 +6,15 @@ public class Audio_Script : MonoBehaviour
 {
     //BGM
     [SerializeField, Header("BGM")]
-    public AudioClip Sound_BGM_0;
-    //public AudioClip Sound_BGM_1;
-    //public AudioClip Sound_BGM_2;
-    //public AudioClip Sound_BGM_3;
+    public AudioClip Sound_BGM_0;//タイトル音楽
+    public AudioClip Sound_BGM_1;//セレクト音楽
+    public AudioClip Sound_BGM_2;//クリア音楽
+    public AudioClip Sound_BGM_3;//ゲームオーバー音楽
+
+    public AudioClip Sound_BGM_4;//タイトル音楽
+    public AudioClip Sound_BGM_5;//タイトル音楽
+    public AudioClip Sound_BGM_6;//タイトル音楽
+    public AudioClip Sound_BGM_7;//タイトル音楽
 
     //Audio
     [SerializeField, Header("AudioSource")]
