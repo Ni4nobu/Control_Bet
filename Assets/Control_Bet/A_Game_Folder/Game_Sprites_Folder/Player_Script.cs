@@ -285,6 +285,7 @@ public class Player_Script : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         Coin_Script coin_Script_obj = other.GetComponentInChildren<Coin_Script>();
+        Goal_Script goal_Script_obj = other.GetComponentInChildren<Goal_Script>();
         //---------------------コイン衝突-------------------
 
         //1コイン
@@ -308,7 +309,15 @@ public class Player_Script : MonoBehaviour
 
         }
 
-        //
+        //---------------------------------------------------------
+
+        //----------------ゴール------------------------------------
+        if (other.gameObject.CompareTag("Goal_tag"))
+        {
+
+            Debug.Log("プレイヤー：ゴールと接触");
+            goal_Script_obj.Goal_Touch();
+        }
     }
     private IEnumerator Unrivaled()
     {

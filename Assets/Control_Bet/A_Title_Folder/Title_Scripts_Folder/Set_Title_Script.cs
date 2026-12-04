@@ -10,6 +10,7 @@ public class Set_Title_Script : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        Audio_Script.instance.Audio_Bottan_BGM_0();
         //初期化
         //Point_Script.instance.Start_Set_Point();//ポイント初期化
         //Map_Check_Script.instance.State_Back();//マップの目標の初期化

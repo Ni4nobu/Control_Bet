@@ -4,6 +4,7 @@ using TMPro;
 using System.Collections;
 public class Set_Select_Script : MonoBehaviour
 {
+
     public Player_Script Player_Script;
 
     public TMP_Text MAP0_text;     //MAPボタン0テキスト
@@ -56,6 +57,7 @@ public class Set_Select_Script : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        Audio_Script.instance.Audio_Bottan_BGM_1();
         Coin_Script.Coin_num = 0;
 
         //カーソル設定
@@ -76,7 +78,7 @@ public class Set_Select_Script : MonoBehaviour
         //目標をランダムに決める
         Random_Objective0 = (int)Random.Range(1.0f, 5.0f);
         //Random_Objective1 = (int)Random.Range(1.0f, 5.0f);
-        Random_Objective2 = 4;
+        Random_Objective2 = 2;
 
         Random_Objective1 = (int)Random.Range(1.0f, 5.0f);
         //マップをランダムに抽選する
