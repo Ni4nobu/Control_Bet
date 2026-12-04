@@ -31,6 +31,7 @@ public class Player_Script : MonoBehaviour
 
     //プレイヤーの大きさ
     public float Player_Height = 0.0f;
+    public bool Dead_on = false;//死亡状態
 
     //------移動-------
     [SerializeField, Header("移動")]
@@ -72,7 +73,7 @@ public class Player_Script : MonoBehaviour
 
         //初期化
         pMove = true;
-
+        Dead_on = false;
         //キャラクターコントローラーの情報を取得
         controller = GetComponent<CharacterController>();
 
@@ -103,6 +104,11 @@ public class Player_Script : MonoBehaviour
             Camera_Player_Limmit.ViewportToWorldPoint(new Vector3(0.5f, 0,
             Camera_Player_Limmit.WorldToScreenPoint(transform.position).z));
 
+        //死亡中は処理をしない
+        if (Dead_on == true)
+        {
+            return;
+        }
         //移動処理
         if (pMove == true)
         {
@@ -234,33 +240,44 @@ public class Player_Script : MonoBehaviour
             {
                 return;
             }
+            
             //体力があれば
-            else if (Player_Hp > 0 && Unrivaled_State == false)
+            else if (Player_Hp > 0 && Unrivaled_State == false && Dead_on == false)
             {
-                StartCoroutine(SE_damage());// コルーチンの起動
+
                 
                 Debug.Log("体力減った");
                 //HPを減らす
                 Player_Hp--;
                 //敵オブジェクトを消す
                 Destroy(hit.gameObject);
+                if (Player_Hp <= 0)
+                {
+                    //体力がなければ死亡
+                    Player_Hp = 0;
+                    Dead_on = true;
+                    
+                }
+                else
+                {
+                    StartCoroutine(SE_damage());// コルーチンの起動
+                    //無敵時間初期化
+                    Unrivaled_Timer = 0.0f;
+                    Unrivaled_State = true;//無敵状態
 
-                //無敵時間初期化
-                Unrivaled_Timer = 0.0f;
-                Unrivaled_State = true;//無敵状態
-                                       
-                StartCoroutine(Unrivaled());//点滅開始
+                    StartCoroutine(Unrivaled());//点滅開始
+                }
             }
-            if (Player_Hp <= 0)
+            //死亡
+            if (Player_Hp <= 0 && Dead_on == true)
             {
                 Debug.Log("死亡");
-                //体力がなければ死亡
-                Player_Hp = 0;
-                Destroy(gameObject);
-                //ゲームオーバーシーンへ移動する
-                SceneManager.LoadScene(Select_Scene);
-                Debug.Log("ゲームオーバーシーン移動");
+                velocity.y = 0.0f;
+                pMove = false;
+                StartCoroutine(SE_Player_Dead());// コルーチンの起動
+                
             }
+
         }
 
         
@@ -286,36 +303,41 @@ public class Player_Script : MonoBehaviour
 
             Debug.Log("プレイヤー：コイン100と接触");
             //Coin_Script.instance.Coin_Get_Hundred();
+            coin_Script_obj.Coin_Get_Hundred();
             //Destroy(other.gameObject);
-            
+
         }
 
         //
     }
     private IEnumerator Unrivaled()
     {
-        Debug.Log("IEnumerator Unrivaled開始");
-        // 経過時間が設定した無敵時間を超えるまで点滅処理を繰り返す
-        while (Unrivaled_State)
+        //if (Dead_on == false)
         {
-            //移動不可
-            //controller.enabled = false;
-            pMove = false;
-            _spriteRenderer.enabled = false;
-            Debug.Log("_spriteRenderer.enabled = false;");
-            // 設定した点滅間隔だけ処理を待つ
-            yield return new WaitForSeconds(_blinkInterval);
-           
-            _spriteRenderer.enabled = true;
-            Debug.Log("_spriteRenderer.enabled = true;");
-            // 再び設定した点滅間隔だけ処理を待つ
-            yield return new WaitForSeconds(_blinkInterval);
+            Debug.Log("IEnumerator Unrivaled開始");
+            // 経過時間が設定した無敵時間を超えるまで点滅処理を繰り返す
+            while (Unrivaled_State)
+            {
+                //移動不可
+                //controller.enabled = false;
+                pMove = false;
+                _spriteRenderer.enabled = false;
+                Debug.Log("_spriteRenderer.enabled = false;");
+                // 設定した点滅間隔だけ処理を待つ
+                yield return new WaitForSeconds(_blinkInterval);
 
+                _spriteRenderer.enabled = true;
+                Debug.Log("_spriteRenderer.enabled = true;");
+                // 再び設定した点滅間隔だけ処理を待つ
+                yield return new WaitForSeconds(_blinkInterval);
+
+            }
+            _spriteRenderer.enabled = true;
+            //移動可
+            pMove = true;
+            //controller.enabled = true;
         }
-        _spriteRenderer.enabled = true;
-        //移動可
-        pMove = true;
-        //controller.enabled = true;
+
     }
 
     //コルーチン
@@ -341,6 +363,26 @@ public class Player_Script : MonoBehaviour
 
     //メニューを閉じる
 
-    
 
+    //死亡時
+    private IEnumerator SE_Player_Dead()
+    {
+        //時間停止
+        //Time.timeScale = 0;
+        Audio_SE_Script.instance.Audio_Bottan_SE_11();
+        //ゲーム時間を停止
+        Time.timeScale = 0;
+       // Debug.Log("Time.timeScale" + Time.timeScale);
+        //yield return new WaitForSeconds(3.0f);
+        yield return new WaitForSecondsRealtime(3.0f);
+        Destroy(gameObject);
+        //ゲーム時間を戻す
+        Time.timeScale = 1;
+        Debug.Log("時間戻す" + Time.timeScale);
+        //Debug.Log("Time.timeScale" + Time.timeScale);
+        //ゲームオーバーシーンへ移動する
+        SceneManager.LoadScene(Select_Scene);
+
+        Debug.Log("ゲームオーバーシーン移動");
+    }
 }

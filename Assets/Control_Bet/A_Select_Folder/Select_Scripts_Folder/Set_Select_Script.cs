@@ -287,7 +287,7 @@ public class Set_Select_Script : MonoBehaviour
         if (Player_Script.Player_Hp > 0)
         {
             //ゲームシーンへ移動する
-            Point_Script.Point_Bet_Set += Reword_Point_Set0 - Point_Script_obj.Point_Bet;
+            Point_Script.Point_Bet_Set = Reword_Point_Set0 - Point_Script_obj.Point_Bet;
             //目標
             if (Random_Objective0 == 1)
             {
@@ -341,7 +341,7 @@ public class Set_Select_Script : MonoBehaviour
         if (Player_Script.Player_Hp > 0)
         {
             //ゲームシーンへ移動する
-            Point_Script.Point_Bet_Set += Reword_Point_Set1 - Point_Script_obj.Point_Bet;
+            Point_Script.Point_Bet_Set = Reword_Point_Set1 - Point_Script_obj.Point_Bet;
 
             //目標
             if (Random_Objective1 == 1)
@@ -396,7 +396,7 @@ public class Set_Select_Script : MonoBehaviour
         if (Player_Script.Player_Hp > 0)
         {
             //ゲームシーンへ移動する
-            Point_Script.Point_Bet_Set += Reword_Point_Set2 - Point_Script_obj.Point_Bet;
+            Point_Script.Point_Bet_Set = Reword_Point_Set2 - Point_Script_obj.Point_Bet;
             //目標
             if (Random_Objective2 == 1)
             {

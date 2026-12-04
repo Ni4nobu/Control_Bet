@@ -17,6 +17,7 @@ public class Audio_SE_Script : MonoBehaviour
     public AudioClip Sound_SE_7;// プレイヤーのメニュー開く
     public AudioClip Sound_SE_8;// プレイヤーのメニュー閉じる
     public AudioClip Sound_SE_9;// コイン入手の音
+    public AudioClip Sound_SE_10;// 死亡時の音
 
     //Audio
     [SerializeField, Header("AudioSource")]
@@ -102,5 +103,10 @@ public class Audio_SE_Script : MonoBehaviour
     {
         audioSource.PlayOneShot(Sound_SE_9);
        // Debug.Log("SE:Audio_Bottan_SE_1" + Sound_SE_9 + "を鳴らした");
+    }
+    public void Audio_Bottan_SE_11()
+    {
+        audioSource.PlayOneShot(Sound_SE_10);
+        // Debug.Log("SE:Audio_Bottan_SE_1" + Sound_SE_10 + "を鳴らした");
     }
 }

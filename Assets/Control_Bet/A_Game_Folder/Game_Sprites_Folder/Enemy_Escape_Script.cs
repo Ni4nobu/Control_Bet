@@ -27,12 +27,22 @@ public class Enemy_Escape_Script : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        //Debug.Log(
+        //"ìGÇÃéûä‘ÅF" + Time.timeScale +
+        //" deltaTimeÅF" + Time.deltaTime);
         Vector3 Move_Left = Vector3.left;
         //ìÆÇ≠
         if (eMove == true)
         {
-            rb.MovePosition(rb.position + Move_Left * 10.0f * Time.fixedDeltaTime);
+            
+            // rb.MovePosition(rb.position + Move_Left * 10.0f * Time.fixedDeltaTime);
+            rb.MovePosition(rb.position + Move_Left * 10.0f * Time.deltaTime);
         }
+        
+    }
+    void FixedUpdate()
+    {
+
     }
     void OnBecameInvisible()
     {

@@ -64,7 +64,7 @@ public class Point_Script : MonoBehaviour
     public void Start_Set_Point()
     {
         //ポイントも初期化
-        Point = 1000;
+        Point = 0;
         Point_Bet_Set = 0;
         Debug.Log("ポイント初期化");
     }

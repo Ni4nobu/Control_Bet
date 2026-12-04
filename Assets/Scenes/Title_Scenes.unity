@@ -795,6 +795,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Sound_BGM_0: {fileID: 8300000, guid: 0253a0e6f10e53044a6e29ba9748f682, type: 3}
+  Sound_BGM_1: {fileID: 0}
+  Sound_BGM_2: {fileID: 0}
+  Sound_BGM_3: {fileID: 8300000, guid: 36f7aecf2dfa1784fa084c4428e01238, type: 3}
   audioSource: {fileID: 1729391758}
 --- !u!82 &1729391758
 AudioSource:

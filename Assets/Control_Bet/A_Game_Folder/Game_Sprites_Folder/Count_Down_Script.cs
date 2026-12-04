@@ -19,7 +19,8 @@ public class Count_Down_Script : MonoBehaviour
     public bool Count_Doown_Go = false;
 
     //ゲームの時間を進める用
-    public bool Game_Start_on = false;
+    public bool Game_Start_on = false;//ゲームを動かす
+    public bool Game_Starting = false;//ゲームが動いた
 
     //タイマー
     [SerializeField, Header("タイマー")]
@@ -100,13 +101,16 @@ public class Count_Down_Script : MonoBehaviour
         }
         
         //ゲームを動かす
-        if (Game_Start_on == true)
+        if (Game_Start_on == true && Game_Starting ==false)
         {
             //確認パネルを非表示
             Count_Panel.SetActive(false);
             
             //ゲーム時間を正常に
             Time.timeScale = 1;
+            Debug.Log("時間戻す" + Time.timeScale);
+            Game_Starting = true;
+
 
         }
         
