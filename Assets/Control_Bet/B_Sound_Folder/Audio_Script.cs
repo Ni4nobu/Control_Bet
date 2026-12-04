@@ -5,6 +5,8 @@ using UnityEngine;
 public class Audio_Script : MonoBehaviour
 {
     public static Audio_Script instance;//インスタンス
+
+    public bool BGM_ON_OFF = false;//BGMを再生や止めたりする 
     //BGM
     [SerializeField, Header("BGM")]
     public AudioClip Sound_BGM_0;//タイトル音楽
@@ -34,10 +36,19 @@ public class Audio_Script : MonoBehaviour
     {
         //音声確認
         // 左
-        if (Input.GetKeyDown(KeyCode.LeftArrow))
+        if (Input.GetKeyDown(KeyCode.LeftArrow) && BGM_ON_OFF == true)
         {
-            audioSource.PlayOneShot(Sound_BGM_0);
+            BGM_Stop();
+            //audioSource.Play(Sound_BGM_0);
+            BGM_ON_OFF = false;
         }
+        if (Input.GetKeyDown(KeyCode.LeftArrow)&&BGM_ON_OFF == false)
+        {
+            BGM_Stop();
+            //audioSource.Play(Sound_BGM_0);
+            BGM_ON_OFF = true;
+        }
+        
     }
     //インスタンス
     void Awake()
@@ -69,6 +80,11 @@ public class Audio_Script : MonoBehaviour
 
         audioSource.PlayOneShot(Sound_BGM_3);
         Debug.Log("SE:Audio_BGM_0" + Sound_BGM_3 + "を鳴らした");
+    }
+    public void BGM_Stop()
+    {
+        audioSource.Stop();
+        Debug.Log("BGM停止");
     }
 
     //-------------------------MAP_BGM--------------------------------
