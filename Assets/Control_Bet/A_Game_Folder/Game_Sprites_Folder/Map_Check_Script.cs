@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -16,6 +17,8 @@ public class Map_Check_Script : MonoBehaviour
 
     public static bool Coin_Check = false;//コインの状態
 
+    public bool clear_on = false;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -26,12 +29,16 @@ public class Map_Check_Script : MonoBehaviour
     void Update()
     {
         //クリアしたら
-        if (Cliar_Check == true)
+        if (Cliar_Check == true && clear_on == false)
         {
             //セレクトシーンへ移動する
-            Point_Script.instance.Stage_Clear_Bet_Point();
-            SceneManager.LoadScene(Map_Select_Scene);
-            Cliar_Check = false;
+            clear_on = true;
+            StartCoroutine(SE_Map_Clear());// コルーチンの起動
+            
+        }
+        else 
+        {
+            return;
         }
         
     }
@@ -48,5 +55,18 @@ public class Map_Check_Script : MonoBehaviour
         Goal_Check = false;
         Distance_Move_Check = false;
         Coin_Check = false;
+    }
+    private IEnumerator SE_Map_Clear()
+    {
+        Debug.Log("クリア処理");
+        Audio_SE_Script.instance.Audio_Bottan_SE_11();
+        yield return new WaitForSeconds(4.2f);
+        Debug.Log("曲を流した");
+
+        Point_Script.instance.Stage_Clear_Bet_Point();
+        SceneManager.LoadScene(Map_Select_Scene);
+        Cliar_Check = false;
+        clear_on = false;
+        Debug.Log("クリア処理を終了");
     }
 }

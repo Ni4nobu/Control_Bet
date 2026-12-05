@@ -33,6 +33,10 @@ public class Player_Script : MonoBehaviour
     public float Player_Height = 0.0f;
     public bool Dead_on = false;//死亡状態
 
+    public int Debuff_Step = 0;
+
+    public bool Debuff_set = false;
+
     //------移動-------
     [SerializeField, Header("移動")]
     public bool pMove = false;//移動可能状態
@@ -84,7 +88,9 @@ public class Player_Script : MonoBehaviour
         Player_Height = controller.bounds.extents.y;
 
         Player_Hp = HP_Buy_Script_Obj.Player_Script.Player_Hp;
-        
+
+        Debuff_Step = Point_Script.Step_num;
+        Debug.Log(Debuff_Step + "段階目");
     }
 
     // Update is called once per frame
@@ -109,6 +115,38 @@ public class Player_Script : MonoBehaviour
         {
             return;
         }
+
+        if(Debuff_set == true)
+        {
+            switch (Debuff_Step)//プレイヤーに段階的にデバフを与える
+            {
+                case 0:
+                    //デバフなし
+                    Debuff_set = false;
+                    break;
+                case 1:
+                    break;
+                case 2:
+                    break;
+                case 3:
+                    break;
+                case 4:
+                    break;
+                case 5:
+                    break;
+                case 6:
+                    break;
+                case 7:
+                    break;
+                case 8:
+                    break;
+                case 9:
+                    break;
+                case 10:
+                    break;
+            }
+        }
+        
         //移動処理
         if (pMove == true)
         {
@@ -141,6 +179,7 @@ public class Player_Script : MonoBehaviour
                 StartCoroutine(SE_Speed());// コルーチンの起動
                 velocity.y = 0.0f;
                 Move_Speed = 10.0f;
+                Debuff_set = false;//デバフ効果をなくす
             }
             else
             {

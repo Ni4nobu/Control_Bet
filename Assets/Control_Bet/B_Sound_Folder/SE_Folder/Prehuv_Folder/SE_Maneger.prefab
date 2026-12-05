@@ -56,6 +56,7 @@ MonoBehaviour:
   Sound_SE_8: {fileID: 8300000, guid: 67a703c83b4f2064eacd038b8d59a344, type: 3}
   Sound_SE_9: {fileID: 8300000, guid: 682ee45ce96223a4989927df0151c92f, type: 3}
   Sound_SE_10: {fileID: 8300000, guid: 36f7aecf2dfa1784fa084c4428e01238, type: 3}
+  Sound_SE_11: {fileID: 8300000, guid: f91c463d11c202e42b780be76c68dcf3, type: 3}
   audioSource: {fileID: 1457512270061023580}
 --- !u!82 &1457512270061023580
 AudioSource:

@@ -35,7 +35,7 @@ public class Camera_Move_Script : MonoBehaviour
                 Player_Obj.transform.position.x+14,
                 transform.position.y,
                 transform.position.z);
-            //ƒJƒƒ‰‚ÌˆÊ’u‚ğİ’è
+            //ˆÊ’u‚ğİ’è
             Player_Pos = transform.position;
         }
     }

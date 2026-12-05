@@ -18,12 +18,19 @@ public class Point_Script : MonoBehaviour
     public int Objective_Point = 0;//ゲームクリアに必要なポイント
 
     public static int Point_Bet_Set = 0;//クリア時に渡すポイント
+
+    public int Save_Point = 0;//ポイント保存
+
+    public int Division_Point = 0;//分割したポイント
+
+    public static int Step_num = 0;//今何段階にいるか
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         //初期配布ポイント
-       // Point = 1000;
-
+        // Point = 1000;
+        Step_num = 0;
         PointSlider.maxValue = Point;           //最大値
         PointSlider.minValue = 0;               //最低値
         PointSlider.value = Point / 2;          //初期位置
@@ -42,11 +49,76 @@ public class Point_Script : MonoBehaviour
         Clear_Point_Text.text = "必要POINT:" + Objective_Point.ToString("N0") + "P";//目標ポイントを表示
 
 
+        //-------------分割------------------
+        
+        Save_Point = Point;
+        //ポイントを10分割し今何段階にいるのかチェック
+        Division_Point = (Point_Bet * 10 + Save_Point) / Save_Point - 1;
+
+        //a = 10000 b = 5000
+        //x = (b * 10 + a) / a - 1
+
+        //多ければ最大に設定
+        if(Division_Point >=10)
+        {
+            Division_Point = 10;
+        }
+        //賭けたポイントが分割ポイントの1分割上になるたびデバフ
+        switch (Division_Point)
+        {
+            case 0:
+                Step_num = 0;
+               // Debug.Log(Division_Point + "段階");
+                break;
+            case 1:
+                Step_num = 1;
+               // Debug.Log(Division_Point + "段階");
+                break;
+            case 2:
+                Step_num = 2;
+               // Debug.Log(Division_Point + "段階");
+                break;
+            case 3:
+                Step_num = 3;
+              //  Debug.Log(Division_Point + "段階");
+                break;
+            case 4:
+                Step_num = 4;
+              //  Debug.Log(Division_Point + "段階");
+                break;
+            case 5:
+                Step_num = 5;
+               // Debug.Log(Division_Point + "段階");
+                break;
+            case 6:
+                Step_num = 6;
+              //  Debug.Log(Division_Point + "段階");
+                break;
+            case 7:
+                Step_num = 7;
+               // Debug.Log(Division_Point + "段階");
+                break;
+            case 8:
+                Step_num = 8;
+              //  Debug.Log(Division_Point + "段階");
+                break;
+            case 9:
+                Step_num = 9;
+              //  Debug.Log(Division_Point + "段階");
+                break;
+            case 10:
+                Step_num = 10;
+              //  Debug.Log(Division_Point + "段階");
+                break;
+        }
+
+
         if (Point >= Objective_Point)//ポイントが目標ポイントを超えるとクリア
         {
             
             SceneManager.LoadScene(Clear_Scene);//クリアシーンへ移動する
             Cursor.visible = true;//マウスを表示
+            
             Debug.Log("シーン移動");
         }
     }

@@ -5,6 +5,7 @@ using System.Collections;
 
 public class Count_Down_Script : MonoBehaviour
 {
+
     //オブジェクト
     [SerializeField, Header("オブジェクト")]
     public GameObject Count_Panel;
@@ -20,7 +21,7 @@ public class Count_Down_Script : MonoBehaviour
 
     //ゲームの時間を進める用
     public bool Game_Start_on = false;//ゲームを動かす
-    public bool Game_Starting = false;//ゲームが動いた
+    public static bool Game_Starting = false;//ゲームが動いた
 
     //タイマー
     [SerializeField, Header("タイマー")]
@@ -29,6 +30,8 @@ public class Count_Down_Script : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        Game_Starting = false;//ゲームはスタートしてない
+
         Count_Doown_3 = false;
         Count_Doown_2 = false;
         Count_Doown_1 = false;
