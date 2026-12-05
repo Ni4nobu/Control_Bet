@@ -72,11 +72,13 @@ public class Audio_Script : MonoBehaviour
     {
         audioSource.Play();
         Debug.Log("BGM再生");
+        BGM_ON_OFF = true;
     }
     public void BGM_Stop()
     {
         audioSource.Stop();
         Debug.Log("BGM停止");
+        BGM_ON_OFF = false;
     }
     //インスタンス
     void Awake()

@@ -38,6 +38,7 @@ public class Goal_Script : MonoBehaviour
             if (Goal_Finished == true)
             {
                 Goal_Start = false;
+                Goal_Get = false;
                 Map_Check_Script.Goal_Check = true;
             }
         }
@@ -49,7 +50,7 @@ public class Goal_Script : MonoBehaviour
         if (Goal_Get == false)
         {
             Debug.Log("取得");
-            Goal_Get = true;
+            Goal_Get = true;//ゴールに触れた
             Goal_Finished = true;
             StartCoroutine(SE_Goal());// コルーチンの起動
         }
@@ -67,10 +68,14 @@ public class Goal_Script : MonoBehaviour
         Audio_SE_Script.instance.Audio_Bottan_SE_10();
         yield return new WaitForSeconds(0.2f);
 
-       
-        Goal_Start = false;
-        Map_Check_Script.Goal_Check = true;
-        Goal_Get = false;
+        //ゴールしたか
+        if (Goal_Finished == true)
+        {
+            Debug.Log("シーン移動");
+            Goal_Start = false;
+            Goal_Get = false;
+            Map_Check_Script.Cliar_Check = true;
+        }
         Destroy(gameObject);
         //yield return new WaitForSeconds(0.0f);
     }
