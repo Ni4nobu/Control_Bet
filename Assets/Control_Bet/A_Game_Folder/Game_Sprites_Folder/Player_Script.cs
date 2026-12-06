@@ -41,7 +41,7 @@ public class Player_Script : MonoBehaviour
     [SerializeField, Header("移動")]
     public bool pMove = false;//移動可能状態
 
-    public float Move_Speed = 10.0f;//速度
+    public float Move_Speed = 0.0f;//速度
     public float Max_Speed = 100.0f;//速度制限
 
     public float Y_Limitto = 5.0f;//ｙ軸制限
@@ -66,7 +66,23 @@ public class Player_Script : MonoBehaviour
     private Color _defaultColor;
     //--------------------
 
-    //---------ステージ関係---------
+    //SE
+    public bool SE_Right_One_push = false;
+
+    //--------プレイヤーの加速--------
+
+    public float Boost_Timer = 0.0f;
+
+    public float Boost_Cool_Timer = 0.0f;
+
+    public float Boost_Timer_Limmit = 2.0f;
+
+    public float Boost_Cool_Timer_Limmit = 1.0f;
+
+
+    public bool Boost_Start = false;
+
+    public bool Boost_Cool_Start = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -122,48 +138,64 @@ public class Player_Script : MonoBehaviour
             {
                 case 0:
                     //デバフなし
-                    Debuff_set = false;
+                    Move_Speed = 10.0f;//速度
                     break;
                 case 1:
+                    Move_Speed = 9.5f;//速度
                     break;
                 case 2:
+                    Move_Speed = 9.0f;//速度
                     break;
                 case 3:
+                    Move_Speed = 8.5f;//速度
                     break;
                 case 4:
+                    Move_Speed = 8.0f;//速度
                     break;
                 case 5:
+                    Move_Speed = 7.5f;//速度
                     break;
                 case 6:
+                    Move_Speed = 7.0f;//速度
                     break;
                 case 7:
+                    Move_Speed = 6.5f;//速度
                     break;
                 case 8:
+                    Move_Speed = 6.0f;//速度
                     break;
                 case 9:
+                    Move_Speed = 4.0f;//速度
                     break;
                 case 10:
+                    Move_Speed = 4.0f;//速度
+                    
                     break;
             }
+            //Debug.Log("速度" + Move_Speed);
         }
-        
-        //移動処理
-        if (pMove == true)
+        else if (Debuff_set == false)
         {
-           // Debug.Log("プレイヤー移動可能");
+            Move_Speed = 11.0f;//速度
+        }
+
+            //移動処理
+            if (pMove == true)
+        {
+            // Debug.Log("プレイヤー移動可能");
 
             //前進する速度の上限を超えないようにする
             if (Move_Speed < Max_Speed)
             {
-                Move_Speed = 10.0f;
+                //Move_Speed = 10.0f;
                 //常にプレイヤーを右方向へ力を加える
-                move = transform.right * Move_Speed ;
+                move = transform.right * Move_Speed;
             }
 
             // プレイヤーに上方向へ力を加える左クリック
             if (Input.GetKey(KeyCode.Mouse0))
             {
-                 //上昇させる
+                //上昇させる
                 velocity.y = 5.0f;
                 //Debug.Log("プレイヤー上昇 : " + velocity.y);
             }
@@ -176,20 +208,58 @@ public class Player_Script : MonoBehaviour
             //右クリック スピードアップ
             if (Input.GetKey(KeyCode.Mouse1))
             {
-                StartCoroutine(SE_Speed());// コルーチンの起動
-                velocity.y = 0.0f;
-                Move_Speed = 10.0f;
-                Debuff_set = false;//デバフ効果をなくす
+                //ボタンを一度をしたら終わるまで押しても無効
+                if (SE_Right_One_push == false)
+                {
+                    SE_Right_One_push = true;//クールタイム開始
+                    Boost_Start = true;
+                    StartCoroutine(SE_Speed());// コルーチンの起動
+                    //Boost_Timer = 0.0f;//タイマーの初期化
+                    //Boost_Cool_Timer = 0.0f;//クールタイマーの初期化
+                    Debug.Log("加速起動");
+                    StartCoroutine(Boost_Player());// コルーチンの起動
+                    
+                }
             }
-            else
+
+            if(Boost_Start == false)//通常
             {
-                //通常
-                Move_Speed = 10.0f;
+                Debuff_set = true;//デバフをつける
             }
+            else if (Boost_Start == true)//加速中
+            {
+                //デバフ効果をなくす
+                Debuff_set = false;
+                velocity.y = 0.0f;
+            }
+
+
+            //if (SE_Right_One_push == true && Boost_Start == true)//加速中
+            //{
+            //    Boost_Timer += Time.deltaTime;//時間
+            //    //デバフ効果をなくす
+            //    Debuff_set = false;
+            //    velocity.y = 0.0f;
+            //    Debug.Log("加速終了");
+            //}
+            //if (Boost_Cool_Start == false && Boost_Timer >=Boost_Timer_Limmit)//加速終了 クールタイム起動
+            //{
+            //    Boost_Cool_Timer += Time.deltaTime;//時間
+            //    Boost_Start = false;
+            //    Debuff_set = true;//デバフをつける
+            //    Boost_Cool_Start = true;
+            //    Debug.Log("クールタイム起動");
+            //}
+            //if (SE_Right_One_push == true && Boost_Cool_Start == true && Boost_Cool_Timer >= Boost_Timer_Limmit)//クールタイム終了
+            //{
+
+            //    SE_Right_One_push = false;
+            //    Debug.Log("クールタイム終了");
+            //}
             //中クリック メニューを開く
             if (Input.GetKey(KeyCode.Mouse2))
             {
-                StartCoroutine(SE_Menu());// コルーチンの起動
+                //StartCoroutine(SE_Menu());// コルーチンの起動
             }
         }
         //ESCを押したとき
@@ -284,7 +354,6 @@ public class Player_Script : MonoBehaviour
             else if (Player_Hp > 0 && Unrivaled_State == false && Dead_on == false)
             {
 
-                
                 Debug.Log("体力減った");
                 //HPを減らす
                 Player_Hp--;
@@ -310,6 +379,7 @@ public class Player_Script : MonoBehaviour
             //死亡
             if (Player_Hp <= 0 && Dead_on == true)
             {
+                
                 Debug.Log("死亡");
                 velocity.y = 0.0f;
                 pMove = false;
@@ -415,6 +485,7 @@ public class Player_Script : MonoBehaviour
     //死亡時
     private IEnumerator SE_Player_Dead()
     {
+        Audio_Script.instance.Audio_Bottan_MAP_BGM_Stop();
         //時間停止
         //Time.timeScale = 0;
         Audio_SE_Script.instance.Audio_Bottan_SE_11();
@@ -422,7 +493,7 @@ public class Player_Script : MonoBehaviour
         Time.timeScale = 0;
        // Debug.Log("Time.timeScale" + Time.timeScale);
         //yield return new WaitForSeconds(3.0f);
-        yield return new WaitForSecondsRealtime(3.0f);
+        yield return new WaitForSecondsRealtime(4.2f);
         Destroy(gameObject);
         //ゲーム時間を戻す
         Time.timeScale = 1;
@@ -433,4 +504,15 @@ public class Player_Script : MonoBehaviour
 
         Debug.Log("ゲームオーバーシーン移動");
     }
+
+    //加速
+    private IEnumerator Boost_Player()
+    {
+        Boost_Start = true;//加速開始
+        yield return new WaitForSecondsRealtime(Boost_Timer_Limmit);//加速時間
+        Boost_Start = false;//加速終了
+        yield return new WaitForSecondsRealtime(Boost_Cool_Timer_Limmit);//クールタイム
+        SE_Right_One_push = false;//クールタイム終了
+    }
+
 }

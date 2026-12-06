@@ -112,8 +112,9 @@ public class Count_Down_Script : MonoBehaviour
             //ゲーム時間を正常に
             Time.timeScale = 1;
             Debug.Log("時間戻す" + Time.timeScale);
+            
             Game_Starting = true;
-
+            
 
         }
         
@@ -150,6 +151,34 @@ public class Count_Down_Script : MonoBehaviour
         {
             Audio_SE_Script.instance.Audio_Bottan_SE_5();
             yield return new WaitForSeconds(0.3f);
+
+            //目標：移動音楽
+            if (Map_Check_Script.Distance_Move_Check == true)
+            {
+                Audio_Script.instance.Audio_Bottan_BGM_4();
+            }
+            //目標：時間音楽
+            else if (Map_Check_Script.timer_Check == true)
+            {
+                Audio_Script.instance.Audio_Bottan_BGM_5();
+            }
+            //目標：コイン音楽
+            else if (Map_Check_Script.Coin_Check == true)
+            {
+                Audio_Script.instance.Audio_Bottan_BGM_6();
+            }
+            //目標：ゴール音楽
+            else if (Map_Check_Script.Goal_Check == true)
+            {
+                Audio_Script.instance.Audio_Bottan_BGM_7();
+            }
+            //どれでもない
+            else 
+            {
+                Debug.Log("エラ－：目標がない");
+                Audio_Script.instance.Audio_Bottan_BGM_4();
+            }
+
         }
     }
 }

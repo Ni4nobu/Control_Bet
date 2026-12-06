@@ -58,6 +58,8 @@ public class Set_Select_Script : MonoBehaviour
     void Start()
     {
         Audio_Script.instance.Audio_Bottan_BGM_1();
+        
+        
         Coin_Script.Coin_num = 0;
 
         //ƒJ[ƒ\ƒ‹İ’è

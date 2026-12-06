@@ -7,6 +7,7 @@ public class Goal_Text_Script : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+
         Goal_Text.gameObject.SetActive(true);
     }
 

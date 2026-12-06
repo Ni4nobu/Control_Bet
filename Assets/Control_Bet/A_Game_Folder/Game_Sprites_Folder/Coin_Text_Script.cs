@@ -12,6 +12,8 @@ public class Coin_Text_Script : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+
+
         Coin_text.gameObject.SetActive(true);
         Coin_Display = 0;
         Coin_Seek_Display = 0;

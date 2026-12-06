@@ -50,6 +50,10 @@ MonoBehaviour:
   Sound_BGM_1: {fileID: 8300000, guid: c8ba73eae5c1120419162c8cd2f8c767, type: 3}
   Sound_BGM_2: {fileID: 8300000, guid: 7341f03802619cc4da820c821eb81307, type: 3}
   Sound_BGM_3: {fileID: 8300000, guid: e4e941adafd370242a418fc1acc69f8b, type: 3}
+  Sound_BGM_4: {fileID: 8300000, guid: ef96eade267c5fd45bc7fda83726db21, type: 3}
+  Sound_BGM_5: {fileID: 8300000, guid: 7749af06064fdbc459ccab81a396b46d, type: 3}
+  Sound_BGM_6: {fileID: 8300000, guid: 6320bad14c9303a49844ebf4b19b3b0d, type: 3}
+  Sound_BGM_7: {fileID: 8300000, guid: 8286061c871cc5242911b4739e84869d, type: 3}
   audioSource: {fileID: 1907360475760649228}
 --- !u!82 &1907360475760649228
 AudioSource:
@@ -64,7 +68,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.582
   m_Pitch: 1
   Loop: 1
   Mute: 0

@@ -58,6 +58,7 @@ public class Map_Check_Script : MonoBehaviour
     }
     private IEnumerator SE_Map_Clear()
     {
+        Audio_Script.instance.Audio_Bottan_MAP_BGM_Stop();
         Debug.Log("ƒNƒŠƒAˆ—");
         Audio_SE_Script.instance.Audio_Bottan_SE_11();
         yield return new WaitForSeconds(4.2f);

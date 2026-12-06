@@ -21,6 +21,7 @@ public class Travel_Script : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+
         Player_Old_Pos_x = Player_Obj.transform.position.x;//開始時古い位置にプレイヤーの位置を入れる
         Travel_Text.gameObject.SetActive(true);
         Rest_Distance = 1000;//この距離を移動する
