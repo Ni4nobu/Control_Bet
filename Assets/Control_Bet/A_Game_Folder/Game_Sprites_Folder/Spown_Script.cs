@@ -37,7 +37,7 @@ public class Spown_Script : MonoBehaviour
             //プレイヤーの距離が近くなったら出現させる
             if (dis <= 100.0f)
             {
-                Instantiate(Enemy, transform.position, Quaternion.identity, transform);//エネミーをオブジェクトの位置に設定し出す
+                Instantiate(Enemy, transform.position, Quaternion.identity);//エネミーをオブジェクトの位置に設定し出す
                                                                             
                 Enemy_Spawned = true;
 

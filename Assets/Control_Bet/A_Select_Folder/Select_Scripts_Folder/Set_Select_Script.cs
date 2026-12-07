@@ -53,7 +53,21 @@ public class Set_Select_Script : MonoBehaviour
 
     //倍率を保存
     public float num0;
-    [SerializeField] private string Game_Scene;
+
+    //--------------------MAPシーン保存-------------------
+    [SerializeField] private string Game_Scene; //山
+    //[SerializeField] private string Game_Scene1;//山(夜)
+    //[SerializeField] private string Game_Scene2;//村
+    //[SerializeField] private string Game_Scene3;//森
+
+
+    //[SerializeField] private string Game_Scene4;//
+    
+    
+    
+    
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

@@ -67,20 +67,20 @@ public class Player_Script : MonoBehaviour
     //--------------------
 
     //SE
-    public bool SE_Right_One_push = false;
+    public bool SE_Right_One_push = false;//ボタンの状態
 
     //--------プレイヤーの加速--------
 
-    public float Boost_Timer = 0.0f;
+    public float Boost_Timer = 0.0f;//加速タイマー
 
-    public float Boost_Cool_Timer = 0.0f;
+    public float Boost_Cool_Timer = 0.0f;//クールタイマー
 
-    public float Boost_Timer_Limmit = 2.0f;
+    public float Boost_Timer_Limmit = 0.0f;//加速時間
 
-    public float Boost_Cool_Timer_Limmit = 1.0f;
+    public float Boost_Cool_Timer_Limmit = 0.0f;//クールタイム時間
 
 
-    public bool Boost_Start = false;
+    public bool Boost_Start = false;//
 
     public bool Boost_Cool_Start = false;
 
@@ -223,12 +223,9 @@ public class Player_Script : MonoBehaviour
                 if (SE_Right_One_push == false)
                 {
                     SE_Right_One_push = true;//クールタイム開始
-                    Boost_Start = true;
-                    StartCoroutine(SE_Speed());// コルーチンの起動
-                    //Boost_Timer = 0.0f;//タイマーの初期化
-                    //Boost_Cool_Timer = 0.0f;//クールタイマーの初期化
                     Debug.Log("加速起動");
-                    StartCoroutine(Boost_Player());// コルーチンの起動
+                    Boost_Start = true;//加速開始
+                    StartCoroutine(SE_Speed());// コルーチンの起動
                     
                 }
             }
@@ -243,36 +240,42 @@ public class Player_Script : MonoBehaviour
                 Debuff_set = false;
                 velocity.y = 0.0f;
             }
-
-
-            //if (SE_Right_One_push == true && Boost_Start == true)//加速中
-            //{
-            //    Boost_Timer += Time.deltaTime;//時間
-            //    //デバフ効果をなくす
-            //    Debuff_set = false;
-            //    velocity.y = 0.0f;
-            //    Debug.Log("加速終了");
-            //}
-            //if (Boost_Cool_Start == false && Boost_Timer >=Boost_Timer_Limmit)//加速終了 クールタイム起動
-            //{
-            //    Boost_Cool_Timer += Time.deltaTime;//時間
-            //    Boost_Start = false;
-            //    Debuff_set = true;//デバフをつける
-            //    Boost_Cool_Start = true;
-            //    Debug.Log("クールタイム起動");
-            //}
-            //if (SE_Right_One_push == true && Boost_Cool_Start == true && Boost_Cool_Timer >= Boost_Timer_Limmit)//クールタイム終了
-            //{
-
-            //    SE_Right_One_push = false;
-            //    Debug.Log("クールタイム終了");
-            //}
             //中クリック メニューを開く
             if (Input.GetKey(KeyCode.Mouse2))
             {
                 //StartCoroutine(SE_Menu());// コルーチンの起動
             }
         }
+
+        //ブースト起動時タイマーを起動
+        if(Boost_Start == true)
+        {
+            Boost_Timer_Limmit = 3.0f;
+            Debug.Log("加速する");
+            Boost_Timer += Time.deltaTime;
+            if(Boost_Timer >= Boost_Timer_Limmit)//タイマーがリミットを超えたらクールタイムを起動する
+            {
+                Debug.Log("加速タイム終了");
+                Boost_Start = false;//加速終了
+                Boost_Cool_Start = true;//クールタイム起動
+                Boost_Timer = 0.0f;//タイマーの初期化
+            }
+        }
+        if(Boost_Cool_Start == true)//クールタイム
+        {
+            Boost_Cool_Timer_Limmit = 5.0f;
+            Debug.Log("クールタイムスタート");
+            Boost_Cool_Timer += Time.deltaTime;
+            if (Boost_Cool_Timer >= Boost_Cool_Timer_Limmit)
+            {
+                StartCoroutine(SE_Cool_End());//クールタイム終了SE
+                Debug.Log("クールタイム終了");
+                Boost_Cool_Start = false;
+                SE_Right_One_push = false;//クールタイム終了
+                Boost_Cool_Timer = 0.0f;//タイマーの初期化
+            }
+        }
+
         //ESCを押したとき
         if (Input.GetKey(KeyCode.Escape))
         {
@@ -494,10 +497,17 @@ public class Player_Script : MonoBehaviour
         yield return new WaitForSeconds(0.3f);
     }
 
-    //スピードアップ
+    //スピードアップSE
     private IEnumerator SE_Speed()
     {
         Audio_SE_Script.instance.Audio_Bottan_SE_7();
+        yield return new WaitForSeconds(0.3f);
+    }
+
+    //クールタイム終了
+    private IEnumerator SE_Cool_End()
+    {
+        Audio_SE_Script.instance.Audio_Bottan_SE_14();
         yield return new WaitForSeconds(0.3f);
     }
 
@@ -534,14 +544,5 @@ public class Player_Script : MonoBehaviour
         Debug.Log("ゲームオーバーシーン移動");
     }
 
-    //加速
-    private IEnumerator Boost_Player()
-    {
-        Boost_Start = true;//加速開始
-        yield return new WaitForSecondsRealtime(Boost_Timer_Limmit);//加速時間
-        Boost_Start = false;//加速終了
-        yield return new WaitForSecondsRealtime(Boost_Cool_Timer_Limmit);//クールタイム
-        SE_Right_One_push = false;//クールタイム終了
-    }
 
 }

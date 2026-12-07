@@ -20,6 +20,7 @@ public class Audio_SE_Script : MonoBehaviour
     public AudioClip Sound_SE_10;// 死亡時の音
     public AudioClip Sound_SE_11;// クリアの音
     public AudioClip Sound_SE_12;// ゴールSE
+    public AudioClip Sound_SE_13;// クールタイムSE
 
     //Audio
     [SerializeField, Header("AudioSource")]
@@ -120,6 +121,13 @@ public class Audio_SE_Script : MonoBehaviour
     public void Audio_Bottan_SE_13()
     {
         audioSource.PlayOneShot(Sound_SE_12);
-        // Debug.Log("SE:Audio_Bottan_SE_1" + Sound_SE_11 + "を鳴らした");
+        // Debug.Log("SE:Audio_Bottan_SE_1" + Sound_SE_12 + "を鳴らした");
+    }
+
+    //クールタイム
+    public void Audio_Bottan_SE_14()
+    {
+        audioSource.PlayOneShot(Sound_SE_13);
+        // Debug.Log("SE:Audio_Bottan_SE_1" + Sound_SE_13 + "を鳴らした");
     }
 }
