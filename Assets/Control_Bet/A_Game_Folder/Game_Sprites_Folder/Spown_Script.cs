@@ -4,6 +4,8 @@ public class Spown_Script : MonoBehaviour
 {
     public static Spown_Script instance;//インスタンス
 
+    //Transform[] childs;         // 子のTransformを取得する配列の変数
+
     //プレイヤー
    　public Transform Player;
 
@@ -12,8 +14,6 @@ public class Spown_Script : MonoBehaviour
 
     //出現したか
     public bool Enemy_Spawned = false;
-
-    public bool Spown_Ok = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -30,36 +30,26 @@ public class Spown_Script : MonoBehaviour
         //プレイヤーとの距離
         float dis = Vector3.Distance(transform.position, Player.transform.position);
 
-        if(Spown_Ok == true)
-        {
-            Enemy_Spawned = false;
-            Spown_Ok = false;
-        }
 
         //すでに出現したら
-        if (Enemy_Spawned == true)
+        if (Enemy_Spawned == false)
         {
-            //何もしない
-            return;
+            //プレイヤーの距離が近くなったら出現させる
+            if (dis <= 100.0f)
+            {
+                Instantiate(Enemy, transform.position, Quaternion.identity, transform);//エネミーをオブジェクトの位置に設定し出す
+                                                                            
+                Enemy_Spawned = true;
+
+                Debug.Log("エネミーのスポーン");//出現した
+            }
         }
 
-        
-        
-        //プレイヤーの距離が近くなったら出現させる
-        if(dis <= 100.0f)
-        {
-            Instantiate(Enemy, transform.position, Quaternion.identity);
-            //出現した
-            Enemy_Spawned = true;
-            Debug.Log("エネミーのスポーン");
-        }
-    
-    
     }
 
     public void Spown_try()//再出現
     {
-        Spown_Ok = true;
+
     }
 
     void Awake()

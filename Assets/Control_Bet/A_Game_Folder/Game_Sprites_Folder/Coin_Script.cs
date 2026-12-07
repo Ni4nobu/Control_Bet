@@ -11,7 +11,7 @@ public class Coin_Script : MonoBehaviour
 
     public static int Coin_num = 0;//コインの取得枚数
 
-    public static int Coin_Required = 4;//コインを何枚とるか
+    public static int Coin_Required = 100;//コインを何枚とるか
 
     public bool Coin_One_Get = false;//コインの連続入手を止める
 

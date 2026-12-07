@@ -26,7 +26,7 @@ public class Timer_Script : MonoBehaviour
         Timer_text.gameObject.SetActive(false);//ŽžŠÔ
         Time_Teach_text.gameObject.SetActive(false);//–Ú•W
         Timer_Start = false;
-        remainingTime = 60*2+1;
+        remainingTime = 60*1+1;
 
         Timer_Teach_num = (int)remainingTime;
 

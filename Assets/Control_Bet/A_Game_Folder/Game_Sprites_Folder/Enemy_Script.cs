@@ -66,6 +66,7 @@ public class Enemy_Script : MonoBehaviour
             //このオブジェクトを削除
             Debug.Log("敵:幽霊を削除");
             Destroy(gameObject);
+            //Spown_Script.instance.Spown_try();
         }
     }
 

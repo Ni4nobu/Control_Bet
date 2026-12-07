@@ -453,7 +453,8 @@ public class Player_Script : MonoBehaviour
             controller.Move(Back_Pos);
 
             Debug.Log("プレイヤーを初期位置に戻した");
-            Spown_Script.instance.Spown_try();
+            //Spown_Script.instance.Spown_try();
+            Spown_Manager_Script.instance.ReSpown();
         }
     }
     private IEnumerator Unrivaled()
