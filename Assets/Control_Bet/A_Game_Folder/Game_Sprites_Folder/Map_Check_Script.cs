@@ -58,9 +58,18 @@ public class Map_Check_Script : MonoBehaviour
     }
     private IEnumerator SE_Map_Clear()
     {
+        // "Block"タグがついたすべてのオブジェクトを取得
+        GameObject[] objects = GameObject.FindGameObjectsWithTag("Enemy_tag");
+
+        // 各オブジェクトを削除
+        foreach (GameObject obj in objects)
+        {
+            Destroy(obj);
+        }
         Audio_Script.instance.Audio_Bottan_MAP_BGM_Stop();
         Debug.Log("クリア処理");
-        Audio_SE_Script.instance.Audio_Bottan_SE_11();
+        Audio_SE_Script.instance.Audio_Bottan_SE_12();
+        
         yield return new WaitForSeconds(4.2f);
         Debug.Log("曲を流した");
 

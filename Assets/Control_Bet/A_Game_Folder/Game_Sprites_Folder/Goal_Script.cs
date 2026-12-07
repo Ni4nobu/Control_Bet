@@ -65,7 +65,7 @@ public class Goal_Script : MonoBehaviour
     private IEnumerator SE_Goal()
     {
         Debug.Log("ÉSÅ[Éã");
-        Audio_SE_Script.instance.Audio_Bottan_SE_10();
+        Audio_SE_Script.instance.Audio_Bottan_SE_13();
         yield return new WaitForSeconds(0.2f);
 
         //ÉSÅ[ÉãÇµÇΩÇ©

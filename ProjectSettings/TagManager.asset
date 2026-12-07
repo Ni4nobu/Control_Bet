@@ -8,6 +8,7 @@ TagManager:
   - Coin_tag
   - Coin_hundred_tag
   - Goal_tag
+  - Stage_Back_tag
   layers:
   - Default
   - TransparentFX

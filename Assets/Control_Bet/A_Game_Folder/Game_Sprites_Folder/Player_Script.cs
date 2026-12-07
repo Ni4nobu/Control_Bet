@@ -84,6 +84,8 @@ public class Player_Script : MonoBehaviour
 
     public bool Boost_Cool_Start = false;
 
+    private Vector3 _initialPosition; // 初期位置
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -107,6 +109,9 @@ public class Player_Script : MonoBehaviour
 
         Debuff_Step = Point_Script.Step_num;
         Debug.Log(Debuff_Step + "段階目");
+
+        _initialPosition = gameObject.transform.position;
+
     }
 
     // Update is called once per frame
@@ -128,6 +133,12 @@ public class Player_Script : MonoBehaviour
 
         //死亡中は処理をしない
         if (Dead_on == true)
+        {
+            return;
+        }
+
+        //クリア時も処理しない
+        if(Map_Check_Script.Cliar_Check == true)
         {
             return;
         }
@@ -426,6 +437,23 @@ public class Player_Script : MonoBehaviour
 
             Debug.Log("プレイヤー：ゴールと接触");
             goal_Script_obj.Goal_Touch();
+        }
+
+        //-----------------マップの端--------------------------
+        if (other.gameObject.CompareTag("Stage_Back_tag"))
+        {
+
+            Debug.Log("プレイヤー：マップの端に当たる");
+           // controller.enabled = false;
+            //初期位置に戻す
+            velocity = Vector3.zero;
+
+            Vector3 Back_Pos = _initialPosition - transform.position;
+
+            controller.Move(Back_Pos);
+
+            Debug.Log("プレイヤーを初期位置に戻した");
+            Spown_Script.instance.Spown_try();
         }
     }
     private IEnumerator Unrivaled()
