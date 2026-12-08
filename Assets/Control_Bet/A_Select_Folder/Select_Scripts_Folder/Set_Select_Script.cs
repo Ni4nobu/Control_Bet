@@ -56,16 +56,16 @@ public class Set_Select_Script : MonoBehaviour
 
     //--------------------MAPシーン保存-------------------
     [SerializeField] private string Game_Scene; //山
-    //[SerializeField] private string Game_Scene1;//山(夜)
-    //[SerializeField] private string Game_Scene2;//村
-    //[SerializeField] private string Game_Scene3;//森
+    [SerializeField] private string Game_Scene1;//山(夜)
+    [SerializeField] private string Game_Scene2;//村
+    [SerializeField] private string Game_Scene3;//森
 
 
     //[SerializeField] private string Game_Scene4;//
-    
-    
-    
-    
+
+
+
+
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -345,6 +345,41 @@ public class Set_Select_Script : MonoBehaviour
 
                 Debug.Log("コイン起動");
             }
+
+            //マップ移動
+            //switch (Random_Map_0)
+            //{
+            //    case 1:
+            //        Debug.Log("シーン"+ Map_View0);//森
+            //        SceneManager.LoadScene(Game_Scene3);
+            //        Cursor.visible = false;//マウスを非表示
+            //        Debug.Log("シーン移動");
+            //        break;
+            //    case 2:
+            //        Debug.Log("シーン" + Map_View0);//山（夜）
+            //        SceneManager.LoadScene(Game_Scene1);
+            //        Cursor.visible = false;//マウスを非表示
+            //        Debug.Log("シーン移動");
+            //        break;
+            //    case 3:
+            //        Debug.Log("シーン" + Map_View0);//村
+            //        SceneManager.LoadScene(Game_Scene2);
+            //        Cursor.visible = false;//マウスを非表示
+            //        Debug.Log("シーン移動");
+            //        break;
+            //    case 4:
+            //        Debug.Log("シーン" + Map_View0);//山
+            //        SceneManager.LoadScene(Game_Scene);
+            //        Cursor.visible = false;//マウスを非表示
+            //        Debug.Log("シーン移動");
+            //        break;
+            //    default:
+            //        Debug.Log("シーン" + Map_View0);//エラー　山シーンに切り替え
+            //        SceneManager.LoadScene(Game_Scene);
+            //        Cursor.visible = false;//マウスを非表示
+            //        Debug.Log("シーン移動");
+            //        break;
+            //}
             SceneManager.LoadScene(Game_Scene);
             Cursor.visible = false;//マウスを非表示
             Debug.Log("シーン移動");

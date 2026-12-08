@@ -16,12 +16,21 @@ public class Enemy_Escape_Script : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        //敵オブジェクトの再配置してやるよりプログラムで変更する
         //初期化
         eMove = false;
 
         //プレイヤー取得
         Player = GameObject.FindGameObjectWithTag("Player").transform;
         rb = GetComponent<Rigidbody>();
+
+        
+
+        //FreezePositionXをオンにする
+        rb.constraints = RigidbodyConstraints.FreezeRotation;
+
+        //衝突で変にならなくする
+        rb.isKinematic = true;
     }
 
     // Update is called once per frame

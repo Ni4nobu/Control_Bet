@@ -251,7 +251,7 @@ public class Player_Script : MonoBehaviour
         if(Boost_Start == true)
         {
             Boost_Timer_Limmit = 3.0f;
-            Debug.Log("加速する");
+            //Debug.Log("加速する");
             Boost_Timer += Time.deltaTime;
             if(Boost_Timer >= Boost_Timer_Limmit)//タイマーがリミットを超えたらクールタイムを起動する
             {
@@ -264,7 +264,7 @@ public class Player_Script : MonoBehaviour
         if(Boost_Cool_Start == true)//クールタイム
         {
             Boost_Cool_Timer_Limmit = 5.0f;
-            Debug.Log("クールタイムスタート");
+            //Debug.Log("クールタイムスタート");
             Boost_Cool_Timer += Time.deltaTime;
             if (Boost_Cool_Timer >= Boost_Cool_Timer_Limmit)
             {
@@ -361,6 +361,7 @@ public class Player_Script : MonoBehaviour
             //無敵状態ならダメージを受けない
             if(Unrivaled_State == true)
             {
+                
                 return;
             }
             
@@ -447,17 +448,23 @@ public class Player_Script : MonoBehaviour
         {
 
             Debug.Log("プレイヤー：マップの端に当たる");
-           // controller.enabled = false;
+            // controller.enabled = false;
             //初期位置に戻す
-            velocity = Vector3.zero;
+            //velocity = Vector3.zero;
 
-            Vector3 Back_Pos = _initialPosition - transform.position;
+            //Vector3 Back_Pos = _initialPosition - transform.position;
 
-            controller.Move(Back_Pos);
+            //controller.Move(Back_Pos);
 
-            Debug.Log("プレイヤーを初期位置に戻した");
+            HP_Buy_Script_Obj.Player_Script.Player_Hp = Player_Hp;//HPは減らしたまま
+
+            SceneManager.LoadScene
+                (
+                SceneManager.GetActiveScene().name
+                );
             //Spown_Script.instance.Spown_try();
-            Spown_Manager_Script.instance.ReSpown();
+            //Spown_Manager_Script.instance.ReSpown();
+            Debug.Log("プレイヤーを初期位置に戻した");
         }
     }
     private IEnumerator Unrivaled()

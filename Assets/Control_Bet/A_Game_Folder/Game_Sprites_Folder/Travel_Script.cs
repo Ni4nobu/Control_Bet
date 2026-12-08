@@ -24,7 +24,7 @@ public class Travel_Script : MonoBehaviour
 
         Player_Old_Pos_x = Player_Obj.transform.position.x;//開始時古い位置にプレイヤーの位置を入れる
         Travel_Text.gameObject.SetActive(true);
-        Rest_Distance = 1000;//この距離を移動する
+        Rest_Distance = 1500;//この距離を移動する
         Rest_Display = 0;
         Move_Distance = 0;//進んだ距離
         

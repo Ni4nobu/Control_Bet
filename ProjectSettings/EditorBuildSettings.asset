@@ -23,6 +23,15 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Over_Scene.unity
     guid: 7d2fa7751b0602741b3d8ab29ad720fc
+  - enabled: 1
+    path: Assets/Scenes/MAP_Forest_Scene.unity
+    guid: d7c765739a28cbb469004b871843efb5
+  - enabled: 1
+    path: Assets/Scenes/MAP_Village_Scenes.unity
+    guid: 893c37211b9b401498f37182c7d78f7e
+  - enabled: 1
+    path: Assets/Scenes/MAP_Hill_Night_Scene.unity
+    guid: 63fac9aac7e1ef4419fb4a43ee1b0b4b
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

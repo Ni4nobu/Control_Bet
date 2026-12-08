@@ -385,6 +385,9 @@ MonoBehaviour:
   Map_View2: 
   num0: 0
   Game_Scene: Game_Scenes
+  Game_Scene1: MAP_Hill_Night_Scene
+  Game_Scene2: MAP_Village_Scenes
+  Game_Scene3: MAP_Forest_Scene
 --- !u!1 &147277836
 GameObject:
   m_ObjectHideFlags: 0
