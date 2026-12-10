@@ -12,6 +12,8 @@ public class Point_Script : MonoBehaviour
     public Slider PointSlider;          //スライダー
     public TMP_Text Clear_Point_Text;   //目標ポイント
 
+    public TMP_Text Possession_Point_text;//所持ポイントのテキスト
+
     public static int Point = 1000;//現在のポイントの最大
     public int Point_Bet = 0;//使用するポイント
 
@@ -48,9 +50,9 @@ public class Point_Script : MonoBehaviour
        
         Clear_Point_Text.text = "必要POINT:" + Objective_Point.ToString("N0") + "P";//目標ポイントを表示
 
-
+        Possession_Point_text.text = "所持POINT:"+ Point.ToString("N0") + "P";//所持しているポイントを表示
         //-------------分割------------------
-        
+
         Save_Point = Point;
         //ポイントを10分割し今何段階にいるのかチェック
         Division_Point = (Point_Bet * 10 + Save_Point) / Save_Point - 1;

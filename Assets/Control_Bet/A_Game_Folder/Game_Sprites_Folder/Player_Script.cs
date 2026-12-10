@@ -280,6 +280,8 @@ public class Player_Script : MonoBehaviour
         if (Input.GetKey(KeyCode.Escape))
         {
             Cursor.lockState = CursorLockMode.None;//好きなように動かせる
+           // Time.timeScale = 0;                    //ゲーム時間を停止
+
             //ゲーム終了
             Application.Quit();
         }
