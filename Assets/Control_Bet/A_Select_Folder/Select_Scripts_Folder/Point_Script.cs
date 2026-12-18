@@ -27,6 +27,9 @@ public class Point_Script : MonoBehaviour
 
     public static int Step_num = 0;//今何段階にいるか
 
+    //コマンド
+    public int C_C_num = 0;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -51,6 +54,88 @@ public class Point_Script : MonoBehaviour
         Clear_Point_Text.text = "必要POINT:" + Objective_Point.ToString("N0") + "P";//目標ポイントを表示
 
         Possession_Point_text.text = "所持POINT:"+ Point.ToString("N0") + "P";//所持しているポイントを表示
+
+        //if (Input.GetKeyDown(KeyCode.Space))
+        //{
+        //    Point += 10000;
+        //    C_C_num = 1 ; 
+        //}
+        if (Input.GetKeyDown(KeyCode.A) && C_C_num == 9)
+        {
+            Point += 10000;
+            C_C_num = 0;
+        }
+        if (Input.GetKeyDown(KeyCode.B) && C_C_num == 8)
+        {
+            C_C_num = 9;
+        }
+        else if (Input.anyKeyDown && C_C_num == 8)
+        {
+            C_C_num = 0;
+        }
+        if (Input.GetKeyDown(KeyCode.RightArrow) && C_C_num == 7)
+        {
+            C_C_num = 8;
+        }
+        else if (Input.anyKeyDown && C_C_num == 7)
+        {
+            C_C_num = 0;
+        }
+        if (Input.GetKeyDown(KeyCode.LeftArrow) && C_C_num == 6)
+        {
+            C_C_num = 7;
+        }
+        else if (Input.anyKeyDown && C_C_num == 6)
+        {
+            C_C_num = 0;
+        }
+        if (Input.GetKeyDown(KeyCode.RightArrow) && C_C_num == 5)
+        {
+            C_C_num = 6;
+        }
+        else if (Input.anyKeyDown && C_C_num == 5)
+        {
+            C_C_num = 0;
+        }
+        if (Input.GetKeyDown(KeyCode.LeftArrow) && C_C_num == 4)
+        {
+            C_C_num = 5;
+        }
+        else if (Input.anyKeyDown && C_C_num == 4)
+        {
+            C_C_num = 0;
+        }
+        if (Input.GetKeyDown(KeyCode.DownArrow) && C_C_num == 3)
+        {
+            C_C_num = 4;
+        }
+        else if (Input.anyKeyDown && C_C_num == 3)
+        {
+            C_C_num = 0;
+        }
+        if (Input.GetKeyDown(KeyCode.DownArrow) && C_C_num == 2)
+        {
+            C_C_num = 3;
+        }
+        else if (Input.anyKeyDown && C_C_num == 2)
+        {
+            C_C_num = 0;
+        }
+        if (Input.GetKeyDown(KeyCode.UpArrow) && C_C_num == 1)
+        {
+            C_C_num = 2;
+        }
+        else if (Input.anyKeyDown && C_C_num == 1)
+        {
+            C_C_num = 0;
+        }
+        if (Input.GetKeyDown(KeyCode.UpArrow) && C_C_num == 0)
+        {
+            C_C_num = 1;
+        }
+        
+        
+        
         //-------------分割------------------
 
         Save_Point = Point;
@@ -113,7 +198,7 @@ public class Point_Script : MonoBehaviour
               //  Debug.Log(Division_Point + "段階");
                 break;
         }
-
+        
 
         if (Point >= Objective_Point)//ポイントが目標ポイントを超えるとクリア
         {

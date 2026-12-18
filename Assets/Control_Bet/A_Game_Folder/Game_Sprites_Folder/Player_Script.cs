@@ -4,7 +4,7 @@ using UnityEngine.Animations;
 using UnityEngine.InputSystem.XR;
 using UnityEngine.Rendering.PostProcessing;
 using UnityEngine.SceneManagement;
-
+using UnityEngine.UI;
 
 //プレイヤーを操作するプログラム
 public class Player_Script : MonoBehaviour
@@ -20,6 +20,10 @@ public class Player_Script : MonoBehaviour
 
     //シーン
     [SerializeField] private string Select_Scene;
+
+    //加速スライダー
+    public Slider Boost_Slider;
+
     //速度
     private Vector3 velocity;
 
@@ -112,6 +116,10 @@ public class Player_Script : MonoBehaviour
 
         _initialPosition = gameObject.transform.position;
 
+        //--------------加速スライダー設定-----------------
+        Boost_Slider.maxValue = 100;//上限
+        Boost_Slider.minValue = 0;//下限
+        Boost_Slider.value = 100;//最初どこまで貯まってるか
     }
 
     // Update is called once per frame
@@ -248,14 +256,18 @@ public class Player_Script : MonoBehaviour
         }
 
         //ブースト起動時タイマーを起動
-        if(Boost_Start == true)
+        if (Boost_Start == true)
         {
             Boost_Timer_Limmit = 3.0f;
             //Debug.Log("加速する");
             Boost_Timer += Time.deltaTime;
-            if(Boost_Timer >= Boost_Timer_Limmit)//タイマーがリミットを超えたらクールタイムを起動する
+
+            // 加速スライダーを減らす
+            Boost_Slider.value -= 1;
+            if (Boost_Timer >= Boost_Timer_Limmit)//タイマーがリミットを超えたらクールタイムを起動する
             {
                 Debug.Log("加速タイム終了");
+                Boost_Slider.value = 0;
                 Boost_Start = false;//加速終了
                 Boost_Cool_Start = true;//クールタイム起動
                 Boost_Timer = 0.0f;//タイマーの初期化
@@ -264,11 +276,15 @@ public class Player_Script : MonoBehaviour
         if(Boost_Cool_Start == true)//クールタイム
         {
             Boost_Cool_Timer_Limmit = 5.0f;
+            
             //Debug.Log("クールタイムスタート");
             Boost_Cool_Timer += Time.deltaTime;
+            // 加速スライダーを増やす
+            Boost_Slider.value += 1.0f;
             if (Boost_Cool_Timer >= Boost_Cool_Timer_Limmit)
             {
                 StartCoroutine(SE_Cool_End());//クールタイム終了SE
+                Boost_Slider.value = 100;
                 Debug.Log("クールタイム終了");
                 Boost_Cool_Start = false;
                 SE_Right_One_push = false;//クールタイム終了
