@@ -119,7 +119,7 @@ public class Player_Script : MonoBehaviour
         //--------------加速スライダー設定-----------------
         Boost_Slider.maxValue = 100;//上限
         Boost_Slider.minValue = 0;//下限
-        Boost_Slider.value = 100;//最初どこまで貯まってるか
+        Boost_Slider.value = Boost_Slider.maxValue;//最初どこまで貯まってるか
     }
 
     // Update is called once per frame
@@ -234,7 +234,8 @@ public class Player_Script : MonoBehaviour
                     Debug.Log("加速起動");
                     Boost_Start = true;//加速開始
                     StartCoroutine(SE_Speed());// コルーチンの起動
-                    
+                    Boost_Timer_Limmit = 3.0f;
+                    Boost_Timer = Boost_Timer_Limmit;
                 }
             }
 
@@ -258,13 +259,14 @@ public class Player_Script : MonoBehaviour
         //ブースト起動時タイマーを起動
         if (Boost_Start == true)
         {
-            Boost_Timer_Limmit = 3.0f;
+            
+           
+            Boost_Slider.maxValue = Boost_Timer_Limmit;//スライダーの上限を時間の上限と同じにする
             //Debug.Log("加速する");
-            Boost_Timer += Time.deltaTime;
+            Boost_Timer -= Time.deltaTime;
 
-            // 加速スライダーを減らす
-            Boost_Slider.value -= 1;
-            if (Boost_Timer >= Boost_Timer_Limmit)//タイマーがリミットを超えたらクールタイムを起動する
+            Boost_Slider.value = Boost_Timer;//同期させる
+            if (Boost_Timer <= 0.0f)//タイマーがリミットを超えたらクールタイムを起動する
             {
                 Debug.Log("加速タイム終了");
                 Boost_Slider.value = 0;
@@ -275,12 +277,13 @@ public class Player_Script : MonoBehaviour
         }
         if(Boost_Cool_Start == true)//クールタイム
         {
+           
             Boost_Cool_Timer_Limmit = 5.0f;
-            
+            Boost_Slider.maxValue = Boost_Cool_Timer_Limmit;//スライダーの上限を時間の上限と同じにする
             //Debug.Log("クールタイムスタート");
             Boost_Cool_Timer += Time.deltaTime;
-            // 加速スライダーを増やす
-            Boost_Slider.value += 1.0f;
+            
+            Boost_Slider.value = Boost_Cool_Timer;//同期させる
             if (Boost_Cool_Timer >= Boost_Cool_Timer_Limmit)
             {
                 StartCoroutine(SE_Cool_End());//クールタイム終了SE
