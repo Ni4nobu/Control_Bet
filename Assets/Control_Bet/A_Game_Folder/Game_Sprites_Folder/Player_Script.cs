@@ -33,6 +33,10 @@ public class Player_Script : MonoBehaviour
     //プレイヤーの体力
     public int Player_Hp;
 
+    //食らうダメージ量
+    public int Damage = 0;
+    
+
     //プレイヤーの大きさ
     public float Player_Height = 0.0f;
     public bool Dead_on = false;//死亡状態
@@ -84,9 +88,9 @@ public class Player_Script : MonoBehaviour
     public float Boost_Cool_Timer_Limmit = 0.0f;//クールタイム時間
 
 
-    public bool Boost_Start = false;//
+    public bool Boost_Start = false;//加速する
 
-    public bool Boost_Cool_Start = false;
+    public bool Boost_Cool_Start = false;//クールタイムを開始する
 
     private Vector3 _initialPosition; // 初期位置
 
@@ -158,37 +162,47 @@ public class Player_Script : MonoBehaviour
                 case 0:
                     //デバフなし
                     Move_Speed = 10.0f;//速度
+                    Damage = 1;
                     break;
                 case 1:
                     Move_Speed = 9.5f;//速度
+                    Damage = 1;
                     break;
                 case 2:
                     Move_Speed = 9.0f;//速度
+                    Damage = 1;
                     break;
                 case 3:
                     Move_Speed = 8.5f;//速度
+                    Damage = 2;
                     break;
                 case 4:
                     Move_Speed = 8.0f;//速度
+                    Damage = 2;
                     break;
                 case 5:
                     Move_Speed = 7.5f;//速度
+                    Damage = 2;
                     break;
                 case 6:
                     Move_Speed = 7.0f;//速度
+                    Damage = 3;
                     break;
                 case 7:
                     Move_Speed = 6.5f;//速度
+                    Damage = 3;
                     break;
                 case 8:
                     Move_Speed = 6.0f;//速度
+                    Damage = 3;
                     break;
                 case 9:
                     Move_Speed = 4.0f;//速度
+                    Damage = 3;
                     break;
                 case 10:
                     Move_Speed = 4.0f;//速度
-                    
+                    Damage = 4;
                     break;
             }
             //Debug.Log("速度" + Move_Speed);
@@ -375,7 +389,7 @@ public class Player_Script : MonoBehaviour
     private void OnControllerColliderHit(ControllerColliderHit hit)
     {
         //敵衝突
-        if (hit.gameObject.CompareTag("Enemy_tag"))
+        if (hit.gameObject.CompareTag("Enemy_tag")|| hit.gameObject.CompareTag("Hard_Enemy_tag"))
         {
             Debug.Log("プレイヤー：敵と接触");
 
@@ -392,7 +406,14 @@ public class Player_Script : MonoBehaviour
 
                 Debug.Log("体力減った");
                 //HPを減らす
-                Player_Hp--;
+                if (hit.gameObject.CompareTag("Enemy_tag"))
+                {
+                    HP_Attack(1);
+                }
+                else if (hit.gameObject.CompareTag("Hard_Enemy_tag"))
+                {
+                    HP_Attack(2);
+                }
                 //敵オブジェクトを消す
                 Destroy(hit.gameObject);
                 if (Player_Hp <= 0)
@@ -488,6 +509,12 @@ public class Player_Script : MonoBehaviour
             Debug.Log("プレイヤーを初期位置に戻した");
         }
     }
+    public int HP_Attack(int hp)
+    {
+        Player_Hp -= hp * Damage;
+        return 0;
+    }
+
     private IEnumerator Unrivaled()
     {
         //if (Dead_on == false)

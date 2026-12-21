@@ -52,6 +52,7 @@ public class Set_Title_Script : MonoBehaviour
     //タイトルからセレクトシーンを移動する
     public void OnClickStartButton()
     {
+        
         //SEを鳴らす
         StartCoroutine(Scene_Move_SE());// コルーチンの起動
     }
@@ -60,9 +61,12 @@ public class Set_Title_Script : MonoBehaviour
     private IEnumerator Scene_Move_SE()
     {
         Audio_SE_Script.instance.Audio_Bottan_SE_1();
+        
         yield return new WaitForSeconds(0.5f);
         //シーンを移動
+       // Fade_Controller_Script.instance.FadeOut();
         SceneManager.LoadScene(Titleload_Scene);
+        
         Debug.Log("セレクトシーン移動");
     }
 
